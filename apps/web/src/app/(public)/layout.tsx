@@ -5,6 +5,7 @@ import { LegalFooter } from "@/components/LegalFooter"
 const NAV = [
   { href: "/clara",         label: "CLARA" },
   { href: "/playbooks",     label: "Playbooks" },
+  { href: "/inanna-advent-calendar.html", label: "Inanna" },
   { href: "/pilotstudie-abschluss", label: "So lief es ab" },
   { href: "/kontakt",       label: "Kontakt" },
   { href: "/tagebuch",      label: "Tagebuch" },

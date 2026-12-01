@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Inanna – Advent Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF3DC; --ink:#111111; --line:#111111; --red:#E8413B; --yellow:#FFD23F; --blue:#8FD6EE; --green:#8ED9A0; --pink:#FFA9CB; --white:#FFFFFF;
+  --card:#FFFFFF; --card-ink:#111111; --inside:#FFF9EC;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#2B2419; --ink:#FFF3DC; --line:#000000; --card:#FFF3DC; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#2B2419; --ink:#FFF3DC; --line:#000000; --card:#FFF3DC; color-scheme:dark; }
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque","Arial Black",Arial,sans-serif;font-size:1.0625rem;line-height:1.45}
+.hand{font-family:"Gochi Hand","Comic Sans MS",cursive}
+.stripe{height:28px;background:repeating-linear-gradient(135deg,var(--red) 0 24px,#fff 24px 48px);border-bottom:5px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.hero{position:relative;padding:clamp(26px,4vw,44px) 0 clamp(18px,3vw,30px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.brand{background:#111;color:var(--yellow);font-weight:800;font-size:clamp(1.2rem,2.4vw,1.7rem);letter-spacing:.12em;padding:.25em .7em;transform:rotate(-2deg)}
+.top .hand{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1}
+h1{margin:.25em 0 .3em;font-weight:800;font-size:clamp(2rem,5.8vw,4.3rem);line-height:1.02;max-width:17em;letter-spacing:-.03em}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-bottom:clamp(20px,3vw,30px)}
+.chip{color:#111;border:5px solid var(--line);box-shadow:6px 6px 0 var(--line);font-weight:800;font-size:clamp(1.05rem,2vw,1.6rem);padding:.25em .7em;background:var(--yellow)}
+.chip.w{background:#fff;transform:rotate(1.5deg)}
+.chips .hand{font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.05;max-width:17em;margin-left:6px}
+.status{background:var(--blue);color:#111;border:5px solid var(--line);box-shadow:10px 10px 0 var(--line);padding:clamp(14px,2.4vw,22px) clamp(16px,3vw,28px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 30px}
+.status h2{margin:0;font-weight:800;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.1}
+.status p{margin:.2em 0 0;font-size:clamp(1rem,1.6vw,1.2rem)}
+.count{font-weight:800;font-size:clamp(1.1rem,2vw,1.5rem);background:#fff;border:5px solid var(--line);padding:.2em .7em;transform:rotate(-1.5deg);white-space:nowrap;margin:0!important}
+main{padding:clamp(26px,4vw,44px) 0 clamp(40px,6vw,70px)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,2.4vw,26px)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:540px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid li:nth-child(3n+1) .door{rotate:-1.5deg} .grid li:nth-child(4n+2) .door{rotate:1.2deg} .grid li:nth-child(5n) .door{rotate:-.8deg}
+.door{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;perspective:800px;color:#111;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.door:focus-visible{outline:5px solid var(--red);outline-offset:5px}
+.inside{position:absolute;inset:0;background:var(--inside);border:5px solid var(--line);box-shadow:6px 6px 0 var(--line);display:grid;place-items:center;overflow:hidden}
+.inside svg{width:66%;height:66%;opacity:0;transform:scale(.5) rotate(-20deg);transition:opacity .4s .25s,transform .6s .25s cubic-bezier(.2,1.5,.4,1)}
+.leaf{position:absolute;inset:0;background:var(--c);border:5px solid var(--line);transform-origin:left center;transition:transform .9s cubic-bezier(.3,.9,.25,1);display:grid;place-items:center}
+.leaf::after{content:"";position:absolute;right:9%;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#111}
+.num{font-weight:800;font-size:clamp(2rem,5.6vw,3.9rem);line-height:1;letter-spacing:-.04em}
+.t-r{--c:var(--red)} .t-y{--c:var(--yellow)} .t-b{--c:var(--blue)} .t-w{--c:var(--white)} .t-g{--c:var(--green)} .t-p{--c:var(--pink)}
+.tag{display:none;position:absolute;left:-12px;top:-16px;z-index:3;background:#111;color:var(--yellow);font-family:"Gochi Hand","Comic Sans MS",cursive;font-size:1.15rem;line-height:1;padding:.3em .6em;transform:rotate(-8deg)}
+.door.today:not(.open) .tag{display:block}
+.door.today:not(.open){animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.04)}}
+.door.can:not(.open):hover{transform:translate(-3px,-3px)}
+.door.can:not(.open):hover .leaf{transform:rotateY(-18deg)}
+.door.open .leaf{transform:rotateY(-80deg)}
+.door.open .inside svg{opacity:1;transform:none}
+.door.open:hover .inside svg{transform:scale(1.12) rotate(6deg)}
+.door.locked{cursor:not-allowed}
+.door.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.foot{margin-top:clamp(30px,5vw,54px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.foot .hand{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.foot button{background:none;border:0;color:inherit;font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+#snow{display:none}
+.admin{position:absolute;right:clamp(14px,3vw,30px);top:10px;z-index:5;background:var(--bg);border:3px solid var(--ink);color:var(--ink);font:inherit;font-weight:600;font-size:.85rem;padding:.15em .8em;cursor:pointer}
+.admin.on{background:var(--yellow);color:#111;border-color:#111}
+.admin:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,540px);width:100%;overflow:visible;color:#111}
+dialog::backdrop{background:rgba(17,17,17,.72)}
+.card{position:relative;background:var(--card);color:#111;border:5px solid #111;box-shadow:12px 12px 0 #111;padding:clamp(18px,4vw,30px);text-align:left}
+dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8) rotate(-4deg);opacity:0}}
+.stage{background:var(--yellow);border:5px solid #111;display:grid;place-items:center;padding:16px;margin-bottom:6px}
+.stage svg{display:block;width:clamp(90px,26vw,140px);height:auto}
+.day-badge{display:inline-block;background:#111;color:var(--yellow);font-family:"Gochi Hand","Comic Sans MS",cursive;font-size:1.35rem;line-height:1;padding:.3em .7em;transform:rotate(-2deg);margin:-18px 0 12px -6px;position:relative}
+
+.card h2{margin:0 0 .35em;font-weight:800;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.02;letter-spacing:-.02em}
+.card p{margin:0;font-size:clamp(1.1rem,2.6vw,1.3rem);line-height:1.4;max-width:30em}
+.close{position:absolute;right:-18px;top:-18px;width:48px;height:48px;border:5px solid #111;background:var(--red);color:#111;font-size:1.6rem;font-weight:800;line-height:1;cursor:pointer;box-shadow:4px 4px 0 #111;z-index:2}
+.close:hover{background:var(--yellow)}
+.close:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.adm-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.adm-row input{flex:1 1 180px;min-width:0;font:inherit;padding:.5em .8em;border:5px solid #111;background:#fff;color:#111}
+.adm-row button{font:inherit;font-weight:800;padding:.5em 1.1em;border:5px solid #111;background:var(--yellow);color:#111;cursor:pointer;box-shadow:4px 4px 0 #111}
+.adm-row input:focus-visible,.adm-row button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.adm-err{min-height:1.5em;margin-top:10px!important;color:#B3261E;font-weight:600;font-size:1rem!important}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px) rotate(-1deg);background:#111;color:var(--yellow);padding:.6em 1.1em;font-weight:600;border:4px solid var(--yellow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="hero">
+  <button class="admin" type="button" id="adminBtn">Admin</button>
+  <div class="wrap">
+    <div class="top"><span class="brand">FOR INANNA</span><span class="hand">An Advent calendar for a very special English teacher</span></div>
+    <h1>24 reasons why I love my English lessons</h1>
+    <div class="chips">
+      <span class="chip">24 doors</span><span class="chip w">New every day</span>
+      <span class="hand">Behind every door is a reason why I appreciate you so much.</span>
+    </div>
+    <div class="status">
+      <div><h2 id="statusTitle">Your calendar</h2><p id="statusText"></p></div>
+      <p class="count"><span id="count">0</span> of 24 opened</p>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <ol class="grid" id="grid">
+<li><button class="door t-r" type="button" data-day="1"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 84 C10 56 14 22 36 22 C44 22 50 30 50 36 C50 30 56 22 64 22 C86 22 90 56 50 84Z" fill="#E8413B"/></g></svg></span><span class="leaf"><span class="num">1</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-y" type="button" data-day="2"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 20h72v46H48L30 84V66H14Z" fill="#8FD6EE"/><circle cx="36" cy="43" r="3.5" fill="#111" stroke="none"/><circle cx="50" cy="43" r="3.5" fill="#111" stroke="none"/><circle cx="64" cy="43" r="3.5" fill="#111" stroke="none"/></g></svg></span><span class="leaf"><span class="num">2</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-b" type="button" data-day="3"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 10a26 26 0 0 1 16 46v10H34V56A26 26 0 0 1 50 10Z" fill="#FFD23F"/><path d="M36 77h28M41 88h18" fill="none"/></g></svg></span><span class="leaf"><span class="num">3</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-w" type="button" data-day="4"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><polygon points="28,8 46,8 56,38 40,42" fill="#E8413B"/><polygon points="72,8 54,8 44,38 60,42" fill="#8FD6EE"/><circle cx="50" cy="64" r="25" fill="#FFD23F"/><path d="M45 58l7-5v24" fill="none"/></g></svg></span><span class="leaf"><span class="num">4</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-g" type="button" data-day="5"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="50" cy="38" rx="25" ry="29" fill="#E8413B"/><polygon points="45,67 55,67 50,74" fill="#E8413B"/><path d="M50 74c-8 6 8 10 0 18" fill="none"/></g></svg></span><span class="leaf"><span class="num">5</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-p" type="button" data-day="6"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 14h30v42c18 2 28 10 28 22v10H30Z" fill="#E8413B"/><rect x="24" y="8" width="42" height="18" fill="#FFFFFF"/><path d="M30 76h58" fill="none"/></g></svg></span><span class="leaf"><span class="num">6</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-w" type="button" data-day="7"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9" fill="none"/><circle cx="50" cy="50" r="22" fill="#FFD23F"/></g></svg></span><span class="leaf"><span class="num">7</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-g" type="button" data-day="8"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 60V48a30 30 0 0 1 60 0v12" fill="none"/><rect x="10" y="56" width="20" height="30" rx="5" fill="#FFA9CB"/><rect x="70" y="56" width="20" height="30" rx="5" fill="#FFA9CB"/></g></svg></span><span class="leaf"><span class="num">8</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-r" type="button" data-day="9"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="38" fill="#FFA9CB"/><path d="M38 40a12 12 0 1 1 18 10c-4 3-6 5-6 10" fill="none"/><circle cx="50" cy="73" r="3.500" fill="#111" stroke="none"/></g></svg></span><span class="leaf"><span class="num">9</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-p" type="button" data-day="10"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="38" fill="#FFD23F"/><path d="M32 42q5-8 10 0M58 42q5-8 10 0" fill="none"/><path d="M30 54h40a20 20 0 0 1-40 0Z" fill="#FFFFFF"/></g></svg></span><span class="leaf"><span class="num">10</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-y" type="button" data-day="11"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M36 46L20 66l16-3ZM64 46l16 20-16-3Z" fill="#E8413B"/><path d="M42 62h16l-8 28Z" fill="#FFD23F"/><path d="M50 8c17 12 21 32 14 54H36C29 40 33 20 50 8Z" fill="#FFFFFF"/><circle cx="50" cy="34" r="8" fill="#8FD6EE"/></g></svg></span><span class="leaf"><span class="num">11</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-b" type="button" data-day="12"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path fill-rule="evenodd" d="M50 12a38 38 0 1 0 0 76a38 38 0 1 0 0-76ZM50 36a14 14 0 1 1 0 28a14 14 0 1 1 0-28Z" fill="#E8413B"/><path d="M23 23l17 17M77 23L60 40M23 77l17-17M77 77L60 60" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt"/><path fill-rule="evenodd" d="M50 12a38 38 0 1 0 0 76a38 38 0 1 0 0-76ZM50 36a14 14 0 1 1 0 28a14 14 0 1 1 0-28Z" fill="none"/></g></svg></span><span class="leaf"><span class="num">12</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-y" type="button" data-day="13"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="46" width="16" height="42" fill="#E8413B"/><path d="M24 46v-8" fill="none"/><path d="M24 38c-8-7-3-14 0-20c3 6 8 13 0 20Z" fill="#FFD23F"/><rect x="42" y="46" width="16" height="42" fill="#E8413B"/><path d="M50 46v-8" fill="none"/><path d="M50 38c-8-7-3-14 0-20c3 6 8 13 0 20Z" fill="#FFD23F"/><rect x="68" y="46" width="16" height="42" fill="#E8413B"/><path d="M76 46v-8" fill="none"/><path d="M76 38c-8-7-3-14 0-20c3 6 8 13 0 20Z" fill="#FFD23F"/></g></svg></span><span class="leaf"><span class="num">13</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-p" type="button" data-day="14"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M70 46h10a10 10 0 0 1 0 22H70" fill="none"/><rect x="22" y="38" width="48" height="46" rx="4" fill="#8FD6EE"/><path d="M36 26c-5-6 5-8 0-14M54 26c-5-6 5-8 0-14" fill="none"/></g></svg></span><span class="leaf"><span class="num">14</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-w" type="button" data-day="15"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="38" fill="#8ED9A0"/><path d="M32 52l12 12 24-28" fill="none"/></g></svg></span><span class="leaf"><span class="num">15</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-b" type="button" data-day="16"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M26 60l6 26h14l-6-26" fill="#FFFFFF"/><polygon points="12,40 12,60 42,60 76,84 76,16 42,40" fill="#FFD23F"/><path d="M88 38v24" fill="none"/></g></svg></span><span class="leaf"><span class="num">16</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-r" type="button" data-day="17"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 50C24 22 76 22 94 50C76 78 24 78 6 50Z" fill="#FFFFFF"/><circle cx="50" cy="50" r="16" fill="#8FD6EE"/><circle cx="50" cy="50" r="6" fill="#111" stroke="none"/></g></svg></span><span class="leaf"><span class="num">17</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-g" type="button" data-day="18"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 50c0 20 6 30 18 40" fill="none"/><circle cx="35" cy="35" r="16" fill="#8ED9A0"/><circle cx="65" cy="35" r="16" fill="#8ED9A0"/><circle cx="35" cy="63" r="16" fill="#8ED9A0"/><circle cx="65" cy="63" r="16" fill="#8ED9A0"/><circle cx="50" cy="49" r="5" fill="#111" stroke="none"/></g></svg></span><span class="leaf"><span class="num">18</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-b" type="button" data-day="19"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><polygon points="85.7,45.7 85.7,54.3 76.1,56.8 73.3,63.7 78.3,72.2 72.2,78.3 63.7,73.3 56.8,76.1 54.3,85.7 45.7,85.7 43.2,76.1 36.3,73.3 27.8,78.3 21.7,72.2 26.7,63.7 23.9,56.8 14.3,54.3 14.3,45.7 23.9,43.2 26.7,36.3 21.7,27.8 27.8,21.7 36.3,26.7 43.2,23.9 45.7,14.3 54.3,14.3 56.8,23.9 63.7,26.7 72.2,21.7 78.3,27.8 73.3,36.3 76.1,43.2" fill="#8FD6EE"/><circle cx="50" cy="50" r="11" fill="#FFFFFF"/></g></svg></span><span class="leaf"><span class="num">19</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-r" type="button" data-day="20"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><polygon points="50,8 61,38 93,38 67,57 77,89 50,70 23,89 33,57 7,38 39,38" fill="#FFD23F"/></g></svg></span><span class="leaf"><span class="num">20</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-g" type="button" data-day="21"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 88V44a28 28 0 0 1 56 0v44l-9-8-10 8-9-8-9 8-10-8Z" fill="#FFFFFF"/><circle cx="40" cy="44" r="4.500" fill="#111" stroke="none"/><circle cx="60" cy="44" r="4.500" fill="#111" stroke="none"/><ellipse cx="50" cy="60" rx="5" ry="6.500" fill="#111" stroke="none"/></g></svg></span><span class="leaf"><span class="num">21</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-y" type="button" data-day="22"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><polygon points="26,14 74,14 92,38 50,90 8,38" fill="#8FD6EE"/><path d="M8 38h84M38 14l-8 24 20 52M62 14l8 24-20 52" fill="none"/></g></svg></span><span class="leaf"><span class="num">22</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-p" type="button" data-day="23"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><polygon points="12,90 32,42 60,70" fill="#FFD23F"/><path d="M50 36c4-12 14-6 18-18M66 54c10-6 14 4 24-4" fill="none"/><circle cx="46" cy="16" r="5" fill="#E8413B"/><circle cx="84" cy="30" r="5" fill="#8FD6EE"/><rect x="74" y="66" width="10" height="10" fill="#FFA9CB" transform="rotate(20 79 71)"/><circle cx="28" cy="24" r="4" fill="#8ED9A0"/></g></svg></span><span class="leaf"><span class="num">23</span></span><span class="tag">Today!</span></button></li>
+<li><button class="door t-w" type="button" data-day="24"><span class="inside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="44" width="64" height="44" fill="#E8413B"/><rect x="12" y="30" width="76" height="18" fill="#E8413B"/><rect x="43" y="30" width="14" height="58" fill="#FFD23F"/><path d="M50 30C36 6 18 16 30 28Z" fill="#FFD23F"/><path d="M50 30C64 6 82 16 70 28Z" fill="#FFD23F"/></g></svg></span><span class="leaf"><span class="num">24</span></span><span class="tag">Today!</span></button></li>
+
+    </ol>
+    <div class="foot"><span class="hand">So glad you're my teacher.</span><button type="button" id="reset">Close all doors again</button></div>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="card">
+    <button class="close" type="button" id="dClose" aria-label="Close">×</button>
+    <div class="stage" id="dStage"></div>
+    <span class="day-badge" id="dBadge"></span>
+    <h2 id="dTitle"></h2>
+    <p id="dText"></p>
+  </div>
+</dialog>
+<dialog id="adm" aria-labelledby="admTitle">
+  <div class="card">
+    <button class="close" type="button" id="admClose" aria-label="Close">×</button>
+    <h2 id="admTitle">Admin access</h2>
+    <p>Enter the password to open all 24 doors for checking.</p>
+    <div class="adm-row">
+      <input type="password" id="admPw" aria-label="Password" placeholder="Password" autocomplete="off">
+      <button type="button" id="admGo">Unlock</button>
+    </div>
+    <p class="adm-err" id="admErr" role="alert"></p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var CAPS = [["Glad it's you", "Let's start with the most important thing: I actually look forward to my English lessons. That is entirely your fault. The next 23 doors explain why."], ["You make it fun", "I never thought grammar and laughing could happen in the same hour. With you, they do. Regularly."], ["Mistakes welcome", "With you, I'm not afraid of getting things wrong. You correct me so kindly that I almost enjoy my mistakes. Almost."], ["Thank you for your patience", "You have explained the present perfect to me more than once. You have never sighed. I have noticed. Thank you."], ["You make it feel easy", "You never make me feel slow, even when I need three attempts for one sentence. That lightness is rare, and it feels so good. Enjoy your weekend!"], ["St Nicholas Day and second Advent", "If St Nicholas really only rewards the good ones, your boot should be overflowing today. If it isn't, he miscounted. I didn't: you are wonderful."], ["Worth a Monday", "Mondays are hard. A lesson with you makes the whole week better, whichever day it falls on."], ["You really listen", "You wait while I search for a word, and you never finish my sentences for me. It's a small thing, and it means a lot."], ["No silly questions", "I ask you the strangest things about English, and you treat every single one as a good question. Even "Why isn't it 'sheeps'?""], ["You explain it my way", "You explain things in words I understand, with examples I actually remember. That is a real talent, and you make it look effortless."], ["You make me braver", "Because of you, I dare to speak. Out loud. In English. To actual people. Not so long ago, I would have sent an email instead."], ["Today it's your turn", "If there is ever anything I can do for you, just say so. Anything at all. I would love to give something back."], ["Third Advent", "Three candles are burning. But honestly, you bring more warmth into a lesson than the whole wreath. And you don't drip."], ["Calm when my mind goes blank", "When my brain goes blank in the middle of a sentence, you just smile and wait. That calm is a gift. I'm secretly learning it from you."], ["You remember", "You remember what I told you last time, and you ask how it went. In your lessons I feel like a person and never like a student number."], ["Honest and kind", "You tell me when something is wrong, clearly and kindly. That takes real skill. I admire it very much."], ["You notice", "You can tell when I've had a long day, and you adjust without making a fuss. That is exactly what makes a great teacher."], ["Just one sentence today", "How lucky I am to have you as my teacher."], ["You think ahead", "You always seem to know what I need next, often before I do. Now please put your feet up. It's Saturday."], ["Fourth Advent", "All four candles are burning. If anyone tells you to shine today: you already do. In every lesson."], ["Without you? No, thanks", "I briefly imagined learning English without you. Then I quickly stopped. Far too scary."], ["Stay exactly as you are", "Your humour, your pace, your way of explaining things. Please don't change any of it. That mix is exactly what makes your lessons so valuable to me."], ["We laugh a lot", "When I think of our lessons, the first thing I remember is laughing. Usually about my English. Always with you. Thank you for that."], ["Merry Christmas!", "Simply: thank you! Have a wonderful Christmas and a good rest. I'm already looking forward to our lessons in the new year."]];
+  var KEY = 'inanna-advent-open';
+  var now = new Date();
+  var preview = false;
+  var isDec = now.getMonth() === 11;
+  var maxDay = preview ? 24 : (isDec ? Math.min(now.getDate(), 24) : 0);
+  var today = (isDec && now.getDate() <= 24) ? now.getDate() : null;
+  var opened = {};
+  try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(function(d){ opened[d] = true; }); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(Object.keys(opened).map(Number))); } catch(e) {} }
+
+  var doors = [].slice.call(document.querySelectorAll('.door'));
+  var dlg = document.getElementById('dlg'), toast = document.getElementById('toast'), tTimer;
+
+  function label(btn, d){
+    var st = d > maxDay ? 'still locked' : (opened[d] ? 'opened: ' + CAPS[d-1][0] : 'ready to open');
+    btn.setAttribute('aria-label', 'Door ' + d + ', ' + st);
+  }
+  function refresh(){
+    var n = 0;
+    doors.forEach(function(btn){
+      var d = +btn.dataset.day;
+      if (d > maxDay) delete opened[d];
+      btn.classList.toggle('open', !!opened[d]);
+      btn.classList.toggle('locked', d > maxDay);
+      btn.classList.toggle('can', d <= maxDay);
+      btn.classList.toggle('today', d === today);
+      if (opened[d]) n++;
+      label(btn, d);
+    });
+    document.getElementById('count').textContent = n;
+  }
+  function say(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function show(d){
+    var src = document.querySelector('.door[data-day="' + d + '"] .inside svg');
+    var stage = document.getElementById('dStage');
+    stage.innerHTML = ''; stage.appendChild(src.cloneNode(true));
+    document.getElementById('dBadge').textContent = 'Door ' + d;
+    document.getElementById('dTitle').textContent = CAPS[d-1][0];
+    document.getElementById('dText').textContent = CAPS[d-1][1];
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  }
+  doors.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var d = +btn.dataset.day;
+      if (d > maxDay) {
+        btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+        var left = isDec ? d - now.getDate() : null;
+        say(left === 1 ? 'One more sleep until door ' + d + ' opens.'
+          : left ? 'Patience! ' + left + ' more days until door ' + d + '.'
+          : 'Door ' + d + ' opens on December ' + d + '.');
+        return;
+      }
+      if (!opened[d]) {
+        opened[d] = true; save(); refresh();
+        setTimeout(function(){ show(d); }, 850);
+      } else show(d);
+    });
+  });
+  document.getElementById('dClose').addEventListener('click', function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  document.getElementById('reset').addEventListener('click', function(){ opened = {}; save(); refresh(); say('All doors are closed again.'); });
+
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var st = document.getElementById('statusText');
+  if (preview) st.textContent = 'Preview: all 24 doors can be opened.';
+  else if (today) st.textContent = 'Today is ' + days[now.getDay()] + ', December ' + today + '. Door ' + today + ' is waiting for you.';
+  else if (isDec) st.textContent = 'All doors are open. Merry Christmas!';
+  else st.textContent = 'The first door opens on December 1.';
+
+  var snow = document.getElementById('snow'), h = '';
+  for (var i = 0; i < 26; i++) {
+    var s = 4 + (i * 7) % 7;
+    h += '<i style="left:' + ((i * 37) % 100) + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (14 + (i * 5) % 16) + 's;animation-delay:-' + ((i * 3) % 20) + 's"></i>';
+  }
+  snow.innerHTML = h;
+  refresh();
+
+  var HASH = 'b44870a85ffb648972eeecdc9cf9925ffbe68479c3ea0a3c1f43f7cb2835d05d';
+  var realMax = maxDay, normalText = st.textContent, adminOn = false, onSince = 0;
+  var adm = document.getElementById('adm'), admBtn = document.getElementById('adminBtn');
+  var admPw = document.getElementById('admPw'), admErr = document.getElementById('admErr');
+  function sha(s){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function setAdmin(on){
+    adminOn = on; maxDay = on ? 24 : realMax; onSince = Date.now();
+    admBtn.textContent = on ? 'Exit admin' : 'Admin';
+    admBtn.classList.toggle('on', on);
+    st.textContent = on ? 'Admin mode: all 24 doors can be opened.' : normalText;
+    refresh(); save();
+  }
+  function tryPw(){
+    admErr.textContent = '';
+    var p;
+    try { p = sha(admPw.value); } catch(e) { admErr.textContent = 'The password check does not work in this browser.'; return; }
+    p.then(function(hx){
+      if (hx === HASH) { adm.close(); admPw.value = ''; setAdmin(true); say('Admin mode is on.'); }
+      else { admErr.textContent = 'That password is not correct.'; admPw.select(); }
+    }).catch(function(){ admErr.textContent = 'The password check does not work in this browser.'; });
+  }
+  admBtn.addEventListener('click', function(){
+    if (Date.now() - onSince < 600) return;
+    if (adminOn) { setAdmin(false); say('Admin mode is off.'); return; }
+    admErr.textContent = ''; admPw.value = ''; adm.showModal(); admPw.focus();
+  });
+  document.getElementById('admGo').addEventListener('click', tryPw);
+  admPw.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); tryPw(); } });
+  document.getElementById('admClose').addEventListener('click', function(){ adm.close(); });
+  adm.addEventListener('click', function(e){ if (e.target === adm) adm.close(); });
+})();
+</script>
+</body>
+</html>
