@@ -13,5 +13,4 @@ def init_sentry() -> None:
         integrations=[FastApiIntegration(), SqlalchemyIntegration()],
         traces_sample_rate=0.2,
         environment="production" if not settings.debug else "development",
-        send_default_pii=False,
     )
