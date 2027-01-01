@@ -22,6 +22,7 @@ const PLAYBOOKS: Playbook[] = [
   { key: "kommunikation",    num: 4, title: "Kommunikation & Konflikte",     href: "/playbooks/kommunikation.html",                 accent: "#7A4040" },
   { key: "komm-resilienz",   num: 5, title: "Kommunikation trifft Resilienz",href: "/playbooks/kommunikation-trifft-resilienz.html",accent: "#5C3D8A" },
   { key: "science-ai",       num: 6, title: "Science × AI",                  href: "/playbooks/science-ai.html",                   accent: "#007D79" },
+  { key: "lsp-werte",        num: 7, title: "LSP Werte unter Druck",          href: "/lsp-werte-playbook.html",                      accent: "#A83220" },
 ]
 
 function loadPasswords(): Record<string, string> {

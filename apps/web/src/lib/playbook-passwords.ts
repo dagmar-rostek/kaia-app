@@ -5,6 +5,7 @@ export const PLAYBOOK_PASSWORDS_DEFAULT: Record<string, string> = {
   kommunikation:    "PLAYBOOK_4Y",
   "komm-resilienz": "PLAYBOOK_4Y",
   "science-ai":     "RESEARCH_26",
+  "lsp-werte":      "dagmar",
 }
 
 export const PASSWORDS_STORAGE_KEY = "rostek-playbook-passwords-v2"
