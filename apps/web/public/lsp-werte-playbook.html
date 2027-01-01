@@ -4,268 +4,304 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Werte unter Druck — Playbook</title>
-<meta name="claude:search" content="Interaktives Playbook für den LEGO Serious Play Workshop 'Werte unter Druck' von Dagmar Rostek. Führungskräfte laden ihre Modell-Fotos hoch, füllen Reflexionsübungen aus und können Werkzeuge zu Werten, Konflikten und der Knowing-Doing-Gap nachlesen. Passwortgeschützt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FEFCF7;--bg2:#FFFFFF;--bg3:#F3EFE6;--bg4:#EDE8DC;
-  --ink:#1C1C1C;--muted:#666;--border:#D8D0C2;
-  --red:#A83220;--red-light:#FEF0ED;--red-mid:#F5D0C8;
-  --amber:#C47D0E;--amber-light:#FEF9ED;--amber-mid:#FAE5A8;
-  --blue:#2358A4;--blue-light:#EEF4FB;--blue-mid:#BDD5F5;
-  --green:#17643A;--green-light:#EDFAF3;
-  --yellow:#F5C842;
+  --bg:#FFFDF5;--bg2:#FFFFFF;--bg3:#F8F3E8;--bg4:#EFE9DA;
+  --ink:#1C1A16;--muted:#6B6355;--border:#DDD5C3;--border2:#CCC4B0;
+  --yellow:#FFD700;--yellow-d:#C9A800;--yellow-bg:#FFFBE6;
+  --red:#B5351A;--red-bg:#FEF0ED;--red-mid:#F5D0C8;
+  --blue:#006CB7;--blue-bg:#EBF4FB;--blue-mid:#BDD5F5;
+  --green:#00833E;--green-bg:#EDFAF3;
+  --orange:#E07002;--orange-bg:#FEF3E6;
+  --purple:#6B3FA0;--purple-bg:#F3EEF9;
   color-scheme:light;
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#181510;--bg2:#221E18;--bg3:#2A2520;--bg4:#322D26;
-    --ink:#F0EBE0;--muted:#9A9080;--border:#3D3730;
-    --red:#D45030;--red-light:#2A1810;--red-mid:#3D1F14;
-    --amber:#D4972E;--amber-light:#261C08;--amber-mid:#3A2A0A;
-    --blue:#4A7FD4;--blue-light:#0E1A2E;--blue-mid:#1A2E48;
+    --bg:#1C1A16;--bg2:#252118;--bg3:#2A261F;--bg4:#302B22;
+    --ink:#F0EAD8;--muted:#8A8070;--border:#3D3828;--border2:#4A4232;
+    --yellow:#C9A800;--yellow-bg:#261F00;
+    --red:#D45030;--red-bg:#2A1410;--red-mid:#3D1C14;
+    --blue:#4A9FD4;--blue-bg:#0A1E2E;--blue-mid:#142840;
+    --green:#00A850;--green-bg:#0A2018;
+    --orange:#D4820E;--orange-bg:#201408;
+    --purple:#9B6FD0;--purple-bg:#1A1028;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#181510;--bg2:#221E18;--bg3:#2A2520;--bg4:#322D26;
-  --ink:#F0EBE0;--muted:#9A9080;--border:#3D3730;
-  --red:#D45030;--red-light:#2A1810;--red-mid:#3D1F14;
-  --amber:#D4972E;--amber-light:#261C08;--amber-mid:#3A2A0A;
-  --blue:#4A7FD4;--blue-light:#0E1A2E;--blue-mid:#1A2E48;
+  --bg:#1C1A16;--bg2:#252118;--bg3:#2A261F;--bg4:#302B22;
+  --ink:#F0EAD8;--muted:#8A8070;--border:#3D3828;--border2:#4A4232;
+  --yellow:#C9A800;--yellow-bg:#261F00;
+  --red:#D45030;--red-bg:#2A1410;--red-mid:#3D1C14;
+  --blue:#4A9FD4;--blue-bg:#0A1E2E;--blue-mid:#142840;
+  --green:#00A850;--green-bg:#0A2018;
+  --orange:#D4820E;--orange-bg:#201408;
+  --purple:#9B6FD0;--purple-bg:#1A1028;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{background:var(--bg);color:var(--ink);font-family:"Nunito",sans-serif;font-size:1rem;line-height:1.65}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito",sans-serif;font-size:1rem;line-height:1.65;min-height:100vh}
 img{max-width:100%}
 a{color:var(--blue);text-underline-offset:3px}
 
-/* ── GATE ───────────────────────────────────────────── */
-#gate{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:clamp(20px,5vw,50px);background:var(--bg);
-}
-.gate-card{
-  background:var(--bg2);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
-  padding:clamp(24px,5vw,44px);max-width:480px;width:100%;
-}
-.gate-eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
-.gate-card h1{font-family:"Fredoka",sans-serif;font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.1;margin-bottom:.35rem}
-.gate-card p{color:var(--muted);margin-bottom:1.4rem;font-size:.95rem}
-.gate-row{display:flex;gap:10px}
-.gate-row input{flex:1;min-width:0;font:inherit;padding:.6em 1em;border:3px solid var(--border);background:var(--bg);color:var(--ink);font-size:1rem}
-.gate-row input:focus{outline:3px solid var(--blue);outline-offset:2px;border-color:var(--blue)}
-.btn{font:inherit;font-weight:800;padding:.6em 1.3em;border:3px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-size:1rem;box-shadow:4px 4px 0 var(--border);transition:transform .1s,box-shadow .1s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--border)}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--border)}
+/* ── GATE ──────────────────────────────────────────── */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(20px,5vw,50px);background:var(--bg)}
+.gate-card{background:var(--bg2);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(24px,5vw,44px);max-width:460px;width:100%}
+.gate-eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.gate-card h1{font-family:"Fredoka",sans-serif;font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.05;margin-bottom:.3rem}
+.gate-card p{color:var(--muted);margin-bottom:1.2rem;font-size:.92rem}
+.gate-row{display:flex;gap:8px}
+.gate-row input{flex:1;min-width:0;font:inherit;padding:.6em 1em;border:3px solid var(--border);background:var(--bg);color:var(--ink)}
+.gate-row input:focus{outline:3px solid var(--blue);outline-offset:1px}
+.btn{font:inherit;font-weight:800;padding:.6em 1.3em;border:3px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;box-shadow:4px 4px 0 var(--border2);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--border2)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--border2)}
 .btn.outline{background:var(--bg2);color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.gate-err{min-height:1.4em;margin-top:.8rem;color:var(--red);font-weight:700;font-size:.9rem}
-.gate-brand{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
-.gate-brand strong{display:block;color:var(--ink);font-size:.9rem}
+.btn.sm{font-size:.82rem;padding:.4em .9em}
+.gate-err{min-height:1.3em;margin-top:.6rem;color:var(--red);font-weight:700;font-size:.88rem}
+.gate-brand{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.gate-brand strong{display:block;color:var(--ink);font-size:.88rem}
 body.unlocked #gate{display:none}
 
-/* ── STICKY NAV ─────────────────────────────────────── */
-#topnav{
-  position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:2px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:0 max(16px,env(safe-area-inset-left,0px));height:52px;
-  overflow-x:auto;scrollbar-width:none;white-space:nowrap;
-}
-#topnav::-webkit-scrollbar{display:none}
-.nav-links{display:flex;gap:2px;align-items:center}
-.nav-links a{font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:none;padding:.35em .7em;border-radius:4px;transition:color .15s,background .15s}
-.nav-links a:hover{color:var(--ink);background:var(--bg3)}
-.nav-logo{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;flex-shrink:0}
-#adminBtn{font:inherit;font-size:.75rem;font-weight:700;padding:.3em .8em;background:none;border:2px solid var(--border);color:var(--muted);cursor:pointer;border-radius:4px;flex-shrink:0}
-#adminBtn:hover{border-color:var(--ink);color:var(--ink)}
-#adminBtn.on{background:var(--yellow);color:#111;border-color:#111}
-body:not(.unlocked) #topnav{display:none}
+/* ── TOPBAR ─────────────────────────────────────────── */
+#topbar{background:var(--ink);color:var(--bg);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-left,0px));gap:8px;position:sticky;top:0;z-index:40}
+.topbar-logo{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.05rem;color:var(--yellow);letter-spacing:.01em;white-space:nowrap}
+.topbar-logo span{color:rgba(255,255,255,.5);font-size:.8rem;font-family:"Nunito",sans-serif;font-weight:600;margin-left:.4rem}
+.topbar-actions{display:flex;gap:6px;align-items:center}
+.tb-btn{font:inherit;font-size:.75rem;font-weight:800;padding:.3em .8em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);cursor:pointer;letter-spacing:.04em;border-radius:3px}
+.tb-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.tb-btn.danger{background:rgba(181,53,26,.3);border-color:rgba(181,53,26,.5);color:#f99}
+.tb-btn.danger:hover{background:rgba(181,53,26,.5);color:#fff}
+body:not(.unlocked) #topbar{display:none}
 
-/* ── MAIN LAYOUT ────────────────────────────────────── */
-.page-wrap{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
-body:not(.unlocked) #main{display:none}
+/* ── QUOTE WIDGET ───────────────────────────────────── */
+#quote-widget{background:var(--yellow-bg);border-bottom:2px solid var(--yellow);padding:.6rem max(16px,env(safe-area-inset-left,0px));display:flex;align-items:flex-start;gap:.6rem}
+.qw-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--yellow-d);white-space:nowrap;margin-top:.1rem;flex-shrink:0}
+.qw-text{font-size:.88rem;color:var(--ink);font-style:italic}
+.qw-text strong{font-style:normal;font-weight:800;color:var(--muted)}
+body:not(.unlocked) #quote-widget{display:none}
 
-/* ── MASTHEAD ───────────────────────────────────────── */
-#masthead{background:var(--ink);color:var(--bg);padding:clamp(36px,6vw,70px) 0}
-#masthead .page-wrap{display:flex;flex-direction:column;gap:1.2rem}
-.mast-eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-#masthead h1{font-family:"Fredoka",sans-serif;font-size:clamp(2.6rem,8vw,5rem);font-weight:700;line-height:1.0;letter-spacing:-.02em}
-.mast-sub{font-size:clamp(1rem,2.5vw,1.3rem);opacity:.75;max-width:40em}
-.mast-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.82rem;opacity:.55}
-.mast-chip{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);padding:.2em .7em}
+/* ── TAB NAV ────────────────────────────────────────── */
+#tabnav{background:var(--bg2);border-bottom:3px solid var(--ink);position:sticky;top:48px;z-index:30;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+#tabnav::-webkit-scrollbar{display:none}
+.tab-list{display:inline-flex;min-width:100%}
+.tab-btn{font:inherit;font-size:.8rem;font-weight:800;padding:.75rem 1rem;background:none;border:none;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap;letter-spacing:.02em;transition:color .15s,border-color .15s;display:flex;align-items:center;gap:.35rem}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--yellow)}
+.tab-icon{font-size:1rem}
+body:not(.unlocked) #tabnav{display:none}
 
-/* ── INTRO ──────────────────────────────────────────── */
-#intro{background:var(--bg3);border-bottom:2px solid var(--border);padding:clamp(24px,4vw,40px) 0}
-#intro p{max-width:60em;color:var(--muted)}
-#intro p+p{margin-top:.8rem}
-.how-to-list{margin-top:1.2rem;display:flex;flex-direction:column;gap:.6rem}
-.how-to-item{display:flex;gap:.8rem;align-items:flex-start}
-.how-to-num{font-family:"Fredoka",sans-serif;font-size:1.3rem;font-weight:700;color:var(--red);min-width:28px;line-height:1.2}
-.how-to-item p{color:var(--muted);font-size:.95rem}
+/* ── PANELS ─────────────────────────────────────────── */
+#panels{display:none}
+body.unlocked #panels{display:block}
+.panel{display:none}
+.panel.active{display:block}
 
-/* ── SECTION HEADERS ────────────────────────────────── */
-.part-header{padding:clamp(20px,3.5vw,34px) 0 clamp(16px,2.5vw,24px)}
-.part-num{display:inline-block;font-family:"Fredoka",sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.35rem}
-.part-header h2{font-family:"Fredoka",sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.part-header p{color:var(--muted);max-width:50em;margin-top:.4rem;font-size:.95rem}
-section{border-top:2px solid var(--border);padding-bottom:clamp(32px,5vw,56px)}
-section:first-of-type{border-top:none}
-
-h3{font-family:"Fredoka",sans-serif;font-size:1.5rem;font-weight:600;margin:1.6rem 0 .6rem;color:var(--ink)}
-h4{font-weight:800;font-size:1rem;margin:.8rem 0 .3rem}
-p{margin-bottom:.7rem;max-width:68ch}
+/* ── LAYOUT ─────────────────────────────────────────── */
+.pw{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.panel-intro{padding:clamp(20px,3.5vw,36px) 0 clamp(12px,2vw,20px)}
+.panel-intro-label{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:.35rem}
+.panel-intro h2{font-family:"Fredoka",sans-serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.panel-intro .tagline{font-size:1.05rem;color:var(--muted);margin-top:.4rem;max-width:48em;font-style:italic}
+.section{padding:clamp(20px,3vw,32px) 0;border-top:2px solid var(--border)}
+.section:first-of-type{border-top:none}
+h3{font-family:"Fredoka",sans-serif;font-size:1.5rem;font-weight:600;margin:0 0 .6rem;color:var(--ink);line-height:1.2}
+h4{font-weight:800;font-size:.95rem;margin:.8rem 0 .3rem;letter-spacing:.01em}
+p{margin-bottom:.65rem;max-width:66ch}
 p:last-child{margin-bottom:0}
+p.wide{max-width:none}
 ul,ol{padding-left:1.4rem;margin-bottom:.7rem;max-width:64ch}
 li{margin:.3rem 0}
 strong{font-weight:800}
 em{font-style:italic}
-blockquote{border-left:4px solid var(--red);margin:1rem 0;padding:.4rem .4rem .4rem 1rem;color:var(--muted);font-style:italic}
+blockquote{border-left:4px solid var(--yellow);margin:1rem 0;padding:.4rem .4rem .4rem 1rem;background:var(--yellow-bg)}
+blockquote p{color:var(--muted);font-style:italic;font-size:.95rem;margin:0}
 blockquote strong{color:var(--ink)}
+.lede{font-size:1.05rem;font-weight:700;color:var(--ink);max-width:58ch;padding:.6rem 1rem;background:var(--bg3);border-left:5px solid var(--yellow);margin-bottom:1rem}
+
+/* ── STUDS (LEGO divider) ───────────────────────────── */
+.studs{display:flex;gap:7px;padding:.6rem 0;align-items:center}
+.stud{width:18px;height:18px;border-radius:50%;background:var(--yellow);border:2px solid rgba(0,0,0,.12);flex-shrink:0}
+.stud.red{background:var(--red)}
+.stud.blue{background:var(--blue)}
+.stud.green{background:var(--green)}
+.stud.small{width:12px;height:12px}
 
 /* ── CALLOUTS ───────────────────────────────────────── */
-.callout{margin:1.4rem 0;padding:1.1rem 1.3rem;border-radius:0}
-.callout-label{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.callout{margin:1.2rem 0;padding:1rem 1.2rem;border-left:5px solid}
+.callout-label{font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
 .callout p{margin:0;max-width:none}
 .callout p+p{margin-top:.5rem}
-.c-bauen{background:var(--red-light);border-left:4px solid var(--red)}
+.c-bauen{background:var(--red-bg);border-color:var(--red)}
 .c-bauen .callout-label{color:var(--red)}
-.c-tun{background:var(--amber-light);border-left:4px solid var(--amber)}
-.c-tun .callout-label{color:var(--amber)}
-.c-denken{background:var(--blue-light);border-left:4px solid var(--blue)}
+.c-tun{background:var(--orange-bg);border-color:var(--orange)}
+.c-tun .callout-label{color:var(--orange)}
+.c-denken{background:var(--blue-bg);border-color:var(--blue)}
 .c-denken .callout-label{color:var(--blue)}
-.highlight{background:var(--yellow);padding:.15em .3em;font-weight:700}
+.c-gut{background:var(--green-bg);border-color:var(--green)}
+.c-gut .callout-label{color:var(--green)}
+.c-warn{background:var(--red-bg);border-color:var(--red)}
+.c-warn .callout-label{color:var(--red)}
+.c-fact{background:var(--purple-bg);border-color:var(--purple)}
+.c-fact .callout-label{color:var(--purple)}
+.c-yellow{background:var(--yellow-bg);border-color:var(--yellow-d)}
+.c-yellow .callout-label{color:var(--yellow-d)}
 
 /* ── TABLES ─────────────────────────────────────────── */
-.table-wrap{overflow-x:auto;margin:1.2rem 0}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th{background:var(--ink);color:var(--bg);padding:.5rem .8rem;text-align:left;font-weight:700;white-space:nowrap}
-td{padding:.45rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th{background:var(--ink);color:var(--bg);padding:.45rem .75rem;text-align:left;font-weight:700;white-space:nowrap}
+td{padding:.4rem .75rem;border-bottom:1px solid var(--border);vertical-align:top}
 tr:nth-child(even) td{background:var(--bg3)}
+.th-red th:first-child{background:var(--red)}
+.th-blue th{background:var(--blue)}
 
-/* ── ESCALATION TABLE ───────────────────────────────── */
-.esc-table th:first-child{background:var(--red)}
-.esc-block{margin-bottom:.8rem}
-.esc-label{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;padding:.2em .6em;display:inline-block;margin-bottom:.4rem}
-.esc-win{background:var(--green);color:#fff}
-.esc-lose{background:var(--amber);color:#111}
-.esc-both{background:var(--red);color:#fff}
+/* ── SCARF GRID ─────────────────────────────────────── */
+.scarf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:1rem 0}
+@media(max-width:600px){.scarf-grid{grid-template-columns:1fr 1fr}}
+.scarf-card{background:var(--bg2);border:2px solid var(--border);padding:.7rem;text-align:center}
+.scarf-letter{font-family:"Fredoka",sans-serif;font-size:2.4rem;font-weight:700;line-height:1}
+.scarf-name{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:.2rem 0;color:var(--muted)}
+.scarf-desc{font-size:.78rem;color:var(--muted)}
+.scarf-card:nth-child(1) .scarf-letter{color:var(--red)}
+.scarf-card:nth-child(2) .scarf-letter{color:var(--orange)}
+.scarf-card:nth-child(3) .scarf-letter{color:var(--yellow-d)}
+.scarf-card:nth-child(4) .scarf-letter{color:var(--green)}
+.scarf-card:nth-child(5) .scarf-letter{color:var(--blue)}
 
-/* ── WERTEQUADRAT ───────────────────────────────────── */
-.quadrat{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:3px;margin:1rem 0;max-width:420px;font-size:.88rem}
-.q-cell{padding:.6rem .8rem;text-align:center;font-weight:700}
-.q-top{background:var(--green-light);border:2px solid var(--green);color:var(--green)}
-.q-bot{background:var(--red-light);border:2px solid var(--red);color:var(--red)}
-.q-arrow{font-size:.7rem;text-align:center;padding:.15rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:.5rem}
+/* ── DRAMA DREIECK ──────────────────────────────────── */
+.dreieck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1rem 0}
+@media(max-width:500px){.dreieck{grid-template-columns:1fr}}
+.drei-card{background:var(--bg2);border:3px solid var(--border);padding:.9rem}
+.drei-role{font-family:"Fredoka",sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.3rem}
+.drei-card.opfer .drei-role{color:var(--blue)}
+.drei-card.taeter .drei-role{color:var(--red)}
+.drei-card.retter .drei-role{color:var(--green)}
+.drei-card ul{font-size:.82rem;padding-left:1rem;color:var(--muted)}
 
-/* ── IMMUNITY CARD ──────────────────────────────────── */
-.imm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.2rem 0}
-@media(max-width:560px){.imm-grid{grid-template-columns:1fr}}
-.imm-col{background:var(--bg3);border:2px solid var(--border);padding:1rem}
-.imm-col-num{font-family:"Fredoka",sans-serif;font-size:2rem;font-weight:700;color:var(--red);line-height:1}
-.imm-col-title{font-weight:800;font-size:.9rem;margin:.2rem 0 .6rem}
-.imm-col textarea{width:100%;background:var(--bg2);border:2px solid var(--border);font:inherit;font-size:.88rem;padding:.6em;color:var(--ink);resize:vertical;min-height:80px}
-.imm-col textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.imm-col .example{font-size:.8rem;color:var(--muted);font-style:italic;margin-bottom:.5rem}
+/* ── BEDUERFNIS GRID ────────────────────────────────── */
+.bed-grid{display:flex;flex-wrap:wrap;gap:6px;margin:.8rem 0}
+.bed-chip{background:var(--bg3);border:2px solid var(--border2);padding:.25em .65em;font-size:.82rem;font-weight:700;color:var(--muted)}
 
-/* ── PHOTO ZONES ────────────────────────────────────── */
-.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,28px);margin-top:1.2rem}
-@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}}
-.photo-block{background:var(--bg2);border:2px solid var(--border);padding:1.2rem}
-.photo-block h4{font-family:"Fredoka",sans-serif;font-size:1.2rem;font-weight:600;margin-bottom:.8rem}
-.photo-zone{
-  position:relative;border:3px dashed var(--border);min-height:180px;
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:border-color .2s,background .2s;margin-bottom:.8rem;
-  background:var(--bg3);
-}
-.photo-zone:hover,.photo-zone.drag-over{border-color:var(--red);background:var(--red-light)}
-.photo-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.photo-ph{text-align:center;pointer-events:none}
-.photo-ph .ph-icon{font-size:2rem;display:block;margin-bottom:.3rem;opacity:.4}
-.photo-ph p{font-size:.82rem;color:var(--muted);margin:0}
-.photo-preview{display:none;position:relative}
-.photo-preview.has-photo{display:block}
-.photo-zone.has-photo .photo-ph{display:none}
-.photo-zone.has-photo{border-style:solid;border-color:var(--border);cursor:default;min-height:auto}
-.photo-zone.has-photo input{display:none}
-.photo-zone.has-photo{padding:.4rem}
-.polaroid{background:#fff;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:.5rem .5rem .3rem;transform:rotate(-1deg)}
-.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.photo-controls{display:flex;gap:.5rem;margin-top:.4rem}
-.photo-rm{font:inherit;font-size:.8rem;padding:.3em .7em;border:2px solid var(--border);background:var(--bg2);color:var(--muted);cursor:pointer}
-.photo-rm:hover{border-color:var(--red);color:var(--red)}
-.photo-fields{display:flex;flex-direction:column;gap:.6rem}
-.photo-field label{font-size:.82rem;font-weight:700;display:block;margin-bottom:.2rem;color:var(--muted)}
-.photo-field textarea{width:100%;border:2px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:.88rem;padding:.6em;resize:vertical;min-height:52px}
-.photo-field textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+/* ── GFK STEPS ──────────────────────────────────────── */
+.gfk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:1rem 0}
+@media(max-width:620px){.gfk-steps{grid-template-columns:1fr 1fr}}
+.gfk-step{background:var(--bg2);border:3px solid var(--border);padding:1rem;position:relative}
+.gfk-num{font-family:"Fredoka",sans-serif;font-size:2.5rem;font-weight:700;line-height:1;color:var(--border)}
+.gfk-title{font-family:"Fredoka",sans-serif;font-size:1.1rem;font-weight:600;margin:.1rem 0 .4rem}
+.gfk-step p{font-size:.82rem;color:var(--muted);margin:0}
 
-/* ── REFLECTIONS ────────────────────────────────────── */
-.reflect{margin:1rem 0}
-.reflect label{font-size:.88rem;font-weight:700;display:block;margin-bottom:.3rem;color:var(--muted)}
-.reflect textarea{width:100%;border:2px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;padding:.7em;resize:vertical;min-height:70px}
-.reflect textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.reflect textarea::placeholder{color:var(--border);font-style:italic}
-.reflect-hint{font-size:.78rem;color:var(--border);margin-top:.3rem;font-style:italic}
+/* ── VIER REITER ────────────────────────────────────── */
+.reiter-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}
+@media(max-width:540px){.reiter-grid{grid-template-columns:1fr}}
+.reiter-card{background:var(--bg2);border:3px solid var(--border);padding:1rem}
+.reiter-icon{font-size:1.5rem;margin-bottom:.3rem}
+.reiter-name{font-family:"Fredoka",sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:.2rem}
+.reiter-card.gefaehrlich .reiter-name{color:var(--red)}
+.reiter-bad{font-size:.8rem;color:var(--muted);background:var(--red-bg);padding:.3rem .5rem;margin:.4rem 0;border-left:3px solid var(--red)}
+.reiter-good{font-size:.8rem;background:var(--green-bg);padding:.3rem .5rem;border-left:3px solid var(--green)}
 
-/* ── WENN-DANN ──────────────────────────────────────── */
-.wenndann{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;align-items:center;margin:1rem 0;background:var(--bg3);padding:1rem 1.2rem;border:2px solid var(--border)}
+/* ── IMMUNITAETSKARTE ───────────────────────────────── */
+.imm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}
+@media(max-width:540px){.imm-grid{grid-template-columns:1fr}}
+.imm-col{background:var(--bg2);border:2px solid var(--border);padding:1rem}
+.imm-num{font-family:"Fredoka",sans-serif;font-size:2rem;font-weight:700;color:var(--red);line-height:1}
+.imm-title{font-weight:800;font-size:.88rem;margin:.15rem 0 .4rem}
+.imm-example{font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:.4rem}
+
+/* ── TEXTAREAS ──────────────────────────────────────── */
+.field{margin:1rem 0}
+.field label{font-size:.82rem;font-weight:800;display:block;margin-bottom:.3rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.field textarea,.field input[type=text],.field input[type=date]{width:100%;border:2px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;padding:.6em .8em;resize:vertical}
+.field textarea{min-height:64px}
+.field textarea:focus,.field input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.field textarea::placeholder{color:var(--border2);font-style:italic}
+
+/* ── WENN DANN ──────────────────────────────────────── */
+.wenndann{background:var(--bg3);border:2px solid var(--border);padding:1rem 1.2rem;margin:1rem 0;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;align-items:center}
 .wd-label{font-weight:800;font-size:.9rem;white-space:nowrap}
 .wd-input{border:2px solid var(--border);background:var(--bg2);font:inherit;padding:.5em .8em;width:100%;color:var(--ink)}
-.wd-input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-@media(max-width:460px){.wenndann{grid-template-columns:1fr}.wd-label{margin-top:.4rem}}
+.wd-input:focus{outline:2px solid var(--blue)}
+@media(max-width:440px){.wenndann{grid-template-columns:1fr}}
+
+/* ── PHOTO ZONES ────────────────────────────────────── */
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,24px);margin:1.2rem 0}
+@media(max-width:540px){.gallery-grid{grid-template-columns:1fr}}
+.photo-block{background:var(--bg2);border:3px solid var(--border);padding:1rem}
+.photo-block h4{font-family:"Fredoka",sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:.7rem;color:var(--ink)}
+.photo-zone{position:relative;border:3px dashed var(--border);min-height:160px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--bg3);margin-bottom:.7rem;transition:border-color .2s,background .2s}
+.photo-zone:hover,.photo-zone.drag-over{border-color:var(--red);background:var(--red-bg)}
+.photo-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-ph{text-align:center;pointer-events:none}
+.photo-ph .ph-icon{font-size:1.8rem;display:block;margin-bottom:.2rem;opacity:.4}
+.photo-ph p{font-size:.8rem;color:var(--muted);margin:0}
+.photo-preview{display:none}
+.photo-preview.has-photo{display:block}
+.photo-zone.has-photo{border-style:solid;border-color:var(--border);cursor:default;min-height:auto;padding:.4rem}
+.photo-zone.has-photo .photo-ph{display:none}
+.photo-zone.has-photo input{display:none}
+.polaroid{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:.4rem .4rem .2rem;transform:rotate(-1deg);border:1px solid #e0d8d0}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-controls{display:flex;gap:6px;margin-top:.5rem}
+.photo-rm{font:inherit;font-size:.78rem;padding:.25em .6em;border:2px solid var(--border);background:var(--bg2);color:var(--muted);cursor:pointer}
+.photo-rm:hover{border-color:var(--red);color:var(--red)}
 
 /* ── CHECKLIST ──────────────────────────────────────── */
 .checklist{list-style:none;padding:0}
-.checklist li{padding:.4rem 0 .4rem 1.8rem;position:relative;border-bottom:1px solid var(--bg3);font-size:.95rem}
-.checklist li::before{content:"☐";position:absolute;left:0;color:var(--muted);font-size:1.1rem;top:.3rem}
+.checklist li{padding:.35rem 0 .35rem 1.8rem;position:relative;border-bottom:1px solid var(--bg3);font-size:.92rem}
+.checklist li::before{content:"☐";position:absolute;left:0;color:var(--muted);top:.3rem}
+
+/* ── PSYCHSICH GRID ─────────────────────────────────── */
+.psych-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1rem 0}
+@media(max-width:600px){.psych-grid{grid-template-columns:1fr 1fr}}
+.psych-card{background:var(--bg2);border:2px solid var(--border);padding:.7rem;text-align:center}
+.psych-num{font-family:"Fredoka",sans-serif;font-size:2rem;font-weight:700;color:var(--green);line-height:1}
+.psych-title{font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:.2rem 0}
+.psych-card p{font-size:.78rem;color:var(--muted)}
+
+/* ── ADMIN ──────────────────────────────────────────── */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,460px);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.adm-card{background:var(--bg2);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(16px,4vw,26px);position:relative;color:var(--ink)}
+.adm-close{position:absolute;right:-14px;top:-14px;width:40px;height:40px;background:var(--red);color:#fff;border:3px solid var(--ink);font-size:1.3rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.adm-h2{font-family:"Fredoka",sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.9rem}
+.adm-section{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.adm-section:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.adm-label{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem}
+.adm-row{display:flex;gap:6px;margin-top:.4rem}
+.adm-row input{flex:1;min-width:0;font:inherit;padding:.5em .7em;border:2px solid var(--border);background:var(--bg);color:var(--ink)}
+.adm-info{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.adm-err{font-size:.85rem;color:var(--red);font-weight:700;min-height:1.2em;margin-top:.3rem}
+.hash-out{background:var(--bg3);border:1px solid var(--border);padding:.4em .7em;font-family:monospace;font-size:.82rem;word-break:break-all;margin-top:.4rem;display:none}
 
 /* ── TOAST ──────────────────────────────────────────── */
-#toast{
-  position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;
-  transform:translate(-50%,30px) rotate(-1deg);pointer-events:none;
-  background:var(--ink);color:var(--bg);padding:.6em 1.2em;font-weight:700;font-size:.9rem;
-  opacity:0;transition:opacity .25s,transform .25s;z-index:200;white-space:nowrap;max-width:90vw;text-align:center;
-}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,30px) rotate(-1deg);background:var(--ink);color:var(--bg);padding:.6em 1.2em;font-weight:700;font-size:.88rem;opacity:0;transition:opacity .25s,transform .25s;z-index:200;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
 
-/* ── ADMIN DIALOG ───────────────────────────────────── */
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,480px);width:100%}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.adm-card{background:var(--bg2);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(18px,4vw,28px);position:relative;color:var(--ink)}
-dialog[open] .adm-card{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{transform:scale(.85);opacity:0}}
-.adm-close{position:absolute;right:-14px;top:-14px;width:42px;height:42px;background:var(--red);color:#fff;border:3px solid var(--ink);font-size:1.4rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.adm-h2{font-family:"Fredoka",sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem}
-.adm-section{margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
-.adm-section:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
-.adm-label{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
-.adm-row{display:flex;gap:8px;margin-top:.5rem}
-.adm-row input{flex:1;min-width:0;font:inherit;padding:.5em .8em;border:2px solid var(--border);background:var(--bg);color:var(--ink)}
-.adm-row input:focus{outline:2px solid var(--blue)}
-.adm-row .btn{flex-shrink:0}
-.adm-info{font-size:.85rem;color:var(--muted);margin-top:.5rem}
-.adm-err{font-size:.88rem;color:var(--red);font-weight:700;min-height:1.2em;margin-top:.4rem}
-.hash-display{background:var(--bg3);border:1px solid var(--border);padding:.5em .8em;font-family:monospace;font-size:.88rem;word-break:break-all;margin-top:.5rem;display:none}
-
 /* ── FOOTER ─────────────────────────────────────────── */
-#footer{background:var(--bg4);border-top:2px solid var(--border);padding:clamp(24px,4vw,40px) 0;margin-top:3rem}
-.footer-inner{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-start}
-.footer-name{font-family:"Fredoka",sans-serif;font-size:1.3rem;font-weight:700}
-.footer-links{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.85rem;margin-top:.3rem}
+#footer{background:var(--bg4);border-top:3px solid var(--ink);padding:clamp(20px,4vw,36px) 0;margin-top:3rem}
+.footer-name{font-family:"Fredoka",sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.82rem;margin-bottom:.5rem}
 .footer-links a{color:var(--muted);text-decoration:none}
 .footer-links a:hover{color:var(--ink)}
-.footer-note{font-size:.75rem;color:var(--muted);margin-top:.6rem}
+.footer-note{font-size:.72rem;color:var(--muted)}
+body:not(.unlocked) #footer{display:none}
 
 /* ── PRINT ──────────────────────────────────────────── */
 @media print{
-  #gate,#topnav,#adminBtn,#toast,dialog,.photo-rm{display:none!important}
-  #main{display:block!important}
-  section{break-inside:avoid;page-break-inside:avoid}
-  #masthead{background:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .callout{break-inside:avoid}
+  #gate,#topbar,#tabnav,#quote-widget,#footer,#toast,dialog,.photo-rm,.tb-btn{display:none!important}
+  #panels{display:block!important}
+  .panel{display:block!important;break-before:page}
+  .panel:first-child{break-before:avoid}
+  .section{break-inside:avoid}
+  .callout,.reiter-card,.gfk-step,.scarf-card,.drei-card{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:.85rem}
+  h3{font-size:1.3rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 </style>
@@ -276,17 +312,14 @@ dialog[open] .adm-card{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
 <div id="gate">
   <div class="gate-card">
     <p class="gate-eyebrow">LEGO® Serious Play® — Workshop-Unterlagen</p>
-    <h1>Werte unter Druck</h1>
+    <h1>Werte<br>unter Druck</h1>
     <p>Dein persönliches Playbook. Zugangscode vom Workshop-Tag eingeben.</p>
     <div class="gate-row">
       <input type="password" id="gatePw" placeholder="Passwort" autocomplete="off" aria-label="Passwort">
       <button type="button" class="btn" id="gateGo">Öffnen</button>
     </div>
     <p class="gate-err" id="gateErr" role="alert"></p>
-    <div class="gate-brand">
-      <strong>Dagmar Rostek</strong>
-      rostek unternehmensKOMMUNIKATION · superVision · coaching
-    </div>
+    <div class="gate-brand"><strong>Dagmar Rostek</strong>rostek unternehmensKOMMUNIKATION · superVision · coaching</div>
   </div>
 </div>
 
@@ -294,721 +327,784 @@ dialog[open] .adm-card{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
 <dialog id="adm" aria-labelledby="admH2">
   <div class="adm-card">
     <button class="adm-close" id="admClose" aria-label="Schließen">×</button>
-    <h2 class="adm-h2" id="admH2">Admin-Bereich</h2>
-
+    <h2 class="adm-h2" id="admH2">Admin</h2>
     <div id="admLogin">
       <p class="adm-label">Admin-Passwort</p>
       <div class="adm-row">
         <input type="password" id="admPw" placeholder="Admin-Passwort" autocomplete="off">
-        <button type="button" class="btn" id="admGo">Einloggen</button>
+        <button type="button" class="btn sm" id="admGo">Login</button>
       </div>
       <p class="adm-err" id="admErr"></p>
     </div>
-
     <div id="admPanel" hidden>
       <div class="adm-section">
         <p class="adm-label">Aktuelles Teilnehmer-Passwort</p>
-        <p class="adm-info" id="admCurrentPw">Wird geladen …</p>
+        <p class="adm-info" id="admCurrentPw">…</p>
       </div>
       <div class="adm-section">
-        <p class="adm-label">Neues Teilnehmer-Passwort setzen</p>
+        <p class="adm-label">Neues Passwort → Hash</p>
         <div class="adm-row">
-          <input type="text" id="admNewPw" placeholder="Neues Passwort eingeben" autocomplete="off">
-          <button type="button" class="btn outline" id="admCalc">Hash berechnen</button>
+          <input type="text" id="admNewPw" placeholder="Neues Passwort" autocomplete="off">
+          <button type="button" class="btn sm outline" id="admCalc">Berechnen</button>
         </div>
-        <div class="hash-display" id="admHash"></div>
-        <p class="adm-info">Teile mir den Hash-Wert mit — ich aktualisiere das Playbook innerhalb von 24 h.</p>
+        <div class="hash-out" id="admHash"></div>
+        <p class="adm-info">Hash mitteilen → wird eingebaut.</p>
       </div>
       <div class="adm-section">
-        <p class="adm-label">Admin-Vorschau</p>
-        <p class="adm-info">Als Admin kannst du alle Inhalte ohne Passwort ansehen.</p>
-        <button type="button" class="btn outline" id="admPreview" style="margin-top:.6rem">Vollzugang aktivieren</button>
+        <button type="button" class="btn sm outline" id="admPreview">Vollzugang (ohne Passwort)</button>
       </div>
       <div class="adm-section">
-        <p class="adm-label">Daten zurücksetzen</p>
-        <p class="adm-info">Löscht alle gespeicherten Eingaben und Fotos aus diesem Browser.</p>
-        <button type="button" class="btn outline" id="admReset" style="margin-top:.6rem;border-color:var(--red);color:var(--red)">Alle Daten löschen</button>
+        <button type="button" class="btn sm outline" id="admReset" style="border-color:var(--red);color:var(--red)">Alle Daten löschen</button>
       </div>
     </div>
   </div>
 </dialog>
 
-<!-- ── TOAST ─────────────────────────────────────────── -->
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ── MAIN ──────────────────────────────────────────── -->
-<div id="main">
+<div id="topbar">
+  <div class="topbar-logo">Werte unter Druck <span>Playbook</span></div>
+  <div class="topbar-actions">
+    <button type="button" class="tb-btn" onclick="window.print()">PDF</button>
+    <button type="button" class="tb-btn danger" id="resetBtn">Reset</button>
+    <button type="button" class="tb-btn" id="adminBtn">Admin</button>
+  </div>
+</div>
 
-  <nav id="topnav" aria-label="Kapitelnavigation">
-    <a class="nav-logo" href="#masthead">Werte unter Druck</a>
-    <div class="nav-links">
-      <a href="#galerie">Galerie</a>
-      <a href="#werte">Werte</a>
-      <a href="#konflikte">Konflikte</a>
-      <a href="#luecke">Lücke</a>
-      <a href="#werkzeug">Werkzeug</a>
-      <a href="#transfer">Transfer</a>
+<div id="quote-widget">
+  <span class="qw-label">🧱 Heute</span>
+  <span class="qw-text" id="qwText"></span>
+</div>
+
+<nav id="tabnav" aria-label="Kapitel">
+  <div class="tab-list" role="tablist">
+    <button class="tab-btn active" data-tab="galerie" role="tab"><span class="tab-icon">📸</span>Galerie</button>
+    <button class="tab-btn" data-tab="werte" role="tab"><span class="tab-icon">💎</span>Werte</button>
+    <button class="tab-btn" data-tab="konflikte" role="tab"><span class="tab-icon">⚔️</span>Konflikte</button>
+    <button class="tab-btn" data-tab="gfk" role="tab"><span class="tab-icon">🦒</span>GFK</button>
+    <button class="tab-btn" data-tab="luecke" role="tab"><span class="tab-icon">🧠</span>Die Lücke</button>
+    <button class="tab-btn" data-tab="werkzeug" role="tab"><span class="tab-icon">🔧</span>Werkzeug</button>
+    <button class="tab-btn" data-tab="transfer" role="tab"><span class="tab-icon">🚀</span>Transfer</button>
+  </div>
+</nav>
+
+<div id="panels">
+
+<!-- ════════════════════════════════════════════════════
+     TAB 1 — GALERIE
+════════════════════════════════════════════════════ -->
+<div class="panel active" id="panel-galerie">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 1</p>
+    <h2>Deine Galerie</h2>
+    <p class="tagline">„Wer baut, lügt weniger. Die Hände sind ehrlicher als der Mund."</p>
+  </div>
+
+  <div class="section">
+    <div class="callout c-fact">
+      <p class="callout-label">🧱 Warum Bauen funktioniert</p>
+      <p>Ca. 70–80 % der Neuronen im Gehirn sind direkt oder indirekt mit der Handmotorik verbunden <strong>(Frank Wilson, 1998)</strong>. Wenn du baust, aktivierst du Gehirnareale, die beim reinen Reden schweigen. Der Psychologe <strong>Seymour Papert</strong> nannte das Konstruktionismus: Lernen passiert am effektivsten, wenn man etwas baut, das andere sehen können — weil das Objekt das Denken externalisiert und die rationale Selbstzensur umgeht.</p>
+      <p style="margin-top:.5rem">In klassischen Meetings sprechen 20 % der Menschen 80 % der Zeit. Im LSP-Setting baut zunächst jede:r allein. <strong>Alle haben ein Modell. Alle werden gehört.</strong></p>
     </div>
-    <button type="button" id="adminBtn">Admin</button>
-  </nav>
 
-  <header id="masthead">
-    <div class="page-wrap">
-      <p class="mast-eyebrow">LEGO® Serious Play® — Dein persönliches Playbook</p>
-      <h1>Werte unter Druck</h1>
-      <p class="mast-sub">Du hast einen Tag lang gebaut. Hier ist das, was danach kommt.</p>
-      <div class="mast-meta">
-        <span class="mast-chip">6 Teile</span>
-        <span class="mast-chip">4 Modell-Fotos</span>
-        <span class="mast-chip">Alles bleibt bei dir</span>
-      </div>
+    <div class="callout c-yellow" style="margin-top:.5rem">
+      <p class="callout-label">💡 Und noch was</p>
+      <p>Das Modell gehört dem Bauenden. <em>Niemand außer ihnen darf erklären, was ihr Modell bedeutet.</em> Das schützt vor Überinterpretation und erzeugt psychologische Sicherheit — du hast gerade einen ganzen Nachmittag lang erlebt, was das bewirkt.</p>
     </div>
-  </header>
+  </div>
 
-  <!-- ── INTRO ─────────────────────────────────────── -->
-  <section id="intro">
-    <div class="page-wrap">
-      <div class="part-header">
-        <h2>Bevor du anfängst</h2>
+  <div class="section">
+    <h3>Lade deine vier Modelle hoch</h3>
+    <p>Die Fotos bleiben in <em>diesem Browser</em> — kein Upload, kein Server. Stell sie in ein paar Wochen nebeneinander. Die Modelle erzählen dann Dinge, die du heute noch nicht siehst.</p>
+
+    <div class="gallery-grid">
+      <div class="photo-block">
+        <h4>🖼 Modell 1 — Wofür ich stehe</h4>
+        <div class="photo-zone" data-key="m1"><input type="file" accept="image/*" aria-label="Foto M1"><div class="photo-ph"><span class="ph-icon">📷</span><p>Klicken oder ablegen</p></div><div class="photo-preview"></div></div>
+        <div class="field"><label>Was ich gebaut habe</label><textarea data-save="m1-was" placeholder="Beschreib das Modell in einem Satz …"></textarea></div>
+        <div class="field"><label>Das Herzstück war</label><textarea data-save="m1-herz" placeholder="…"></textarea></div>
+        <div class="field"><label>Was ich heute daran sehe</label><textarea data-save="m1-heute" placeholder="…"></textarea></div>
       </div>
-      <p>Dieses Playbook ist kein Seminarskript. Im Workshop haben wir bewusst keine Theorie gemacht — du kennst sie. Du weißt, was ein Konflikt ist, du hast Modelle gelernt, du hast Gespräche geführt, die gut liefen, und welche, die nicht gut liefen. Das Problem war nie das Wissen.</p>
-      <p>Hier ist die Theorie trotzdem. Aber in einer anderen Rolle: nicht als Input, sondern als <strong>Nachschlagewerk für den Moment, in dem es wieder passiert.</strong></p>
-      <p><strong>Wie du damit arbeitest</strong> — lies es nicht von vorne bis hinten. Niemand liest Playbooks von vorne bis hinten.</p>
-      <div class="how-to-list">
-        <div class="how-to-item"><span class="how-to-num">1</span><p><strong>Teil 1</strong> ist deine persönliche Galerie. Lade die Fotos deiner vier Modelle hoch und füll die Fragen dazu aus. Fang hier an.</p></div>
-        <div class="how-to-item"><span class="how-to-num">2–4</span><p>Die Hintergründe zu Werten, Konflikten und der Lücke zwischen Wissen und Tun. Jeder Abschnitt steht für sich — schlage nach, wenn du eine Situation einordnen willst.</p></div>
-        <div class="how-to-item"><span class="how-to-num">5</span><p><strong>Teil 5</strong> ist Werkzeug. Konkret, schnell, für den Montag.</p></div>
-        <div class="how-to-item"><span class="how-to-num">6</span><p><strong>Teil 6</strong> ist dein Transfer. Was du dir selbst versprochen hast — und die zwei Termine, die du dir heute noch einträgst.</p></div>
+      <div class="photo-block">
+        <h4>🖼 Modell 2 — Mein Konflikt</h4>
+        <div class="photo-zone" data-key="m2"><input type="file" accept="image/*" aria-label="Foto M2"><div class="photo-ph"><span class="ph-icon">📷</span><p>Klicken oder ablegen</p></div><div class="photo-preview"></div></div>
+        <div class="field"><label>Die Situation in einem Satz</label><textarea data-save="m2-satz" placeholder="…"></textarea></div>
+        <div class="field"><label>Was mir erst durch das Bauen bewusst wurde</label><textarea data-save="m2-neu" placeholder="…"></textarea></div>
+        <div class="field"><label>Was am weitesten von mir entfernt steht</label><textarea data-save="m2-weit" placeholder="…"></textarea></div>
       </div>
-      <p style="margin-top:1.2rem;color:var(--muted)">In jedem Kapitel findest du drei Elemente: <strong>🧱 Bau das</strong> — greif wieder zu Steinen. <strong>✏️ Mach das</strong> — eine Übung auf Papier, zehn Minuten maximal. <strong>💭 Denk mal</strong> — eine Frage, auf die es keine richtige Antwort gibt.</p>
-      <p style="color:var(--muted)">Was du hier einträgst, bleibt in deinem Browser. Kein Upload, kein Server, keine Auswertung. Das ist die Fortsetzung der Vertraulichkeit aus dem Workshop.</p>
-    </div>
-  </section>
-
-  <!-- ── TEIL 1: GALERIE ───────────────────────────── -->
-  <section id="galerie">
-    <div class="page-wrap">
-      <div class="part-header">
-        <span class="part-num">Teil 1</span>
-        <h2>Deine Galerie</h2>
-        <p>Lade die Fotos deiner vier Modelle hoch und beantworte die Fragen dazu. Der Effekt stellt sich erst ein, wenn du sie in ein paar Wochen wiedersiehst — dann erzählen sie dir Dinge, die du am Workshoptag noch nicht gesehen hast.</p>
+      <div class="photo-block">
+        <h4>🖼 Modell 3 — Was mich ausbremst</h4>
+        <div class="photo-zone" data-key="m3"><input type="file" accept="image/*" aria-label="Foto M3"><div class="photo-ph"><span class="ph-icon">📷</span><p>Klicken oder ablegen</p></div><div class="photo-preview"></div></div>
+        <div class="field"><label>Mein Hindernis heißt</label><textarea data-save="m3-name" placeholder="…"></textarea></div>
+        <div class="field"><label>Der Wert, den ich damit schütze</label><textarea data-save="m3-wert" placeholder="…"></textarea></div>
+        <div class="field"><label>Was passieren würde, wenn ich es trotzdem täte</label><textarea data-save="m3-wenn" placeholder="…"></textarea></div>
       </div>
-
-      <div class="gallery-grid">
-
-        <div class="photo-block">
-          <h4>🖼️ Modell 1 — Wofür ich stehe</h4>
-          <div class="photo-zone" id="zone-m1" data-key="m1" tabindex="0" role="button" aria-label="Foto für Modell 1 hochladen">
-            <input type="file" accept="image/*" aria-label="Foto auswählen">
-            <div class="photo-ph"><span class="ph-icon">📸</span><p>Foto ablegen oder klicken</p></div>
-            <div class="photo-preview"></div>
-          </div>
-          <div class="photo-fields">
-            <div class="photo-field">
-              <label>Was ich gebaut habe</label>
-              <textarea data-save="m1-was" rows="2" placeholder="Beschreib das Modell in einem Satz …"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Das Herzstück meines Modells war</label>
-              <textarea data-save="m1-herz" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Wenn ich es heute ansehe, fällt mir auf</label>
-              <textarea data-save="m1-heute" rows="2" placeholder="…"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="photo-block">
-          <h4>🖼️ Modell 2 — Mein Konflikt</h4>
-          <div class="photo-zone" id="zone-m2" data-key="m2" tabindex="0" role="button" aria-label="Foto für Modell 2 hochladen">
-            <input type="file" accept="image/*" aria-label="Foto auswählen">
-            <div class="photo-ph"><span class="ph-icon">📸</span><p>Foto ablegen oder klicken</p></div>
-            <div class="photo-preview"></div>
-          </div>
-          <div class="photo-fields">
-            <div class="photo-field">
-              <label>Die Situation in einem Satz</label>
-              <textarea data-save="m2-satz" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Was im Modell stand, das mir vorher nicht bewusst war</label>
-              <textarea data-save="m2-neu" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Was am weitesten von mir entfernt steht</label>
-              <textarea data-save="m2-weit" rows="2" placeholder="…"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="photo-block">
-          <h4>🖼️ Modell 3 — Was mich ausbremst</h4>
-          <div class="photo-zone" id="zone-m3" data-key="m3" tabindex="0" role="button" aria-label="Foto für Modell 3 hochladen">
-            <input type="file" accept="image/*" aria-label="Foto auswählen">
-            <div class="photo-ph"><span class="ph-icon">📸</span><p>Foto ablegen oder klicken</p></div>
-            <div class="photo-preview"></div>
-          </div>
-          <div class="photo-fields">
-            <div class="photo-field">
-              <label>Mein Hindernis heißt</label>
-              <textarea data-save="m3-name" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Der Wert, den ich damit schütze</label>
-              <textarea data-save="m3-wert" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Was passieren würde, wenn ich es trotzdem täte</label>
-              <textarea data-save="m3-wenn" rows="2" placeholder="…"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="photo-block">
-          <h4>🖼️ Modell 4 — Mein Lösungsbild</h4>
-          <div class="photo-zone" id="zone-m4" data-key="m4" tabindex="0" role="button" aria-label="Foto für Modell 4 hochladen">
-            <input type="file" accept="image/*" aria-label="Foto auswählen">
-            <div class="photo-ph"><span class="ph-icon">📸</span><p>Foto ablegen oder klicken</p></div>
-            <div class="photo-preview"></div>
-          </div>
-          <div class="photo-fields">
-            <div class="photo-field">
-              <label>Was dazugekommen ist</label>
-              <textarea data-save="m4-neu" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Was ich aus einer anderen Perspektive übernommen habe</label>
-              <textarea data-save="m4-perspektive" rows="2" placeholder="…"></textarea>
-            </div>
-            <div class="photo-field">
-              <label>Mein erster Schritt</label>
-              <textarea data-save="m4-schritt" rows="2" placeholder="…"></textarea>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="callout c-denken" style="margin-top:1.6rem">
-        <p class="callout-label">💭 Denk mal</p>
-        <p>Stell die vier Fotos nebeneinander. Was haben sie gemeinsam? Bei den meisten Menschen taucht eine Farbe, eine Figur oder eine Form in mehreren Modellen auf, ohne dass sie das geplant hätten. Finde sie. Und dann frag dich, was sie bedeutet.</p>
+      <div class="photo-block">
+        <h4>🖼 Modell 4 — Mein Lösungsbild</h4>
+        <div class="photo-zone" data-key="m4"><input type="file" accept="image/*" aria-label="Foto M4"><div class="photo-ph"><span class="ph-icon">📷</span><p>Klicken oder ablegen</p></div><div class="photo-preview"></div></div>
+        <div class="field"><label>Was dazugekommen ist</label><textarea data-save="m4-neu" placeholder="…"></textarea></div>
+        <div class="field"><label>Was ich von einer anderen Perspektive übernommen habe</label><textarea data-save="m4-perspektive" placeholder="…"></textarea></div>
+        <div class="field"><label>Mein erster Schritt</label><textarea data-save="m4-schritt" placeholder="…"></textarea></div>
       </div>
     </div>
-  </section>
 
-  <!-- ── TEIL 2: WERTE ─────────────────────────────── -->
-  <section id="werte">
-    <div class="page-wrap">
-      <div class="part-header">
-        <span class="part-num">Teil 2</span>
-        <h2>Werte</h2>
-      </div>
-
-      <h3>Warum wir mit den Werten angefangen haben</h3>
-      <p>Es gibt einen Grund, warum der Tag nicht mit dem Konflikt begonnen hat, sondern mit dir. Konflikte fühlen sich an wie Probleme zwischen Menschen. Das sind sie auch. Aber der Teil, der dich nachts beschäftigt, ist meistens nicht der andere Mensch — es ist die Frage, ob du dich in dieser Situation noch wiedererkennst.</p>
-
-      <h3>Was Werte eigentlich sind</h3>
-      <p>Werte sind <strong>Ziele, die über Situationen hinweg gelten und die dir sagen, was wichtiger ist als etwas anderes.</strong> Drei Dinge daran sind entscheidend:</p>
-      <ul>
-        <li><strong>Werte sind keine Regeln.</strong> Eine Regel sagt dir, was du tun sollst. Ein Wert sagt dir, worauf es ankommt — das Was-genau musst du jedes Mal neu übersetzen. Deshalb kann man sich über Werte einig sein und trotzdem heftig streiten.</li>
-        <li><strong>Werte sind sortiert.</strong> Du hast nicht einfach Werte, du hast eine Rangfolge. Und die ist situationsabhängig.</li>
-        <li><strong>Werte widersprechen sich strukturell.</strong> Das ist kein Zufall — und der wichtigste Punkt.</li>
-      </ul>
-
-      <h3>Der Wertekreis (Schwartz)</h3>
-      <p>Der israelische Sozialpsychologe Shalom Schwartz hat über Jahrzehnte in mehr als achtzig Ländern untersucht, welche Werte Menschen haben. Es sind überall ungefähr dieselben — und sie stehen in denselben Spannungsbeziehungen zueinander.</p>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Wert</th><th>Worum es geht</th></tr>
-          <tr><td><strong>Selbstbestimmung</strong></td><td>eigenständig denken und handeln, wählen, erkunden</td></tr>
-          <tr><td><strong>Stimulation</strong></td><td>Abwechslung, Herausforderung, Neues</td></tr>
-          <tr><td><strong>Hedonismus</strong></td><td>Freude, Genuss, Lebenslust</td></tr>
-          <tr><td><strong>Leistung</strong></td><td>persönlicher Erfolg durch Kompetenz</td></tr>
-          <tr><td><strong>Macht</strong></td><td>Status, Kontrolle über Menschen und Mittel</td></tr>
-          <tr><td><strong>Sicherheit</strong></td><td>Stabilität, Ordnung, Verlässlichkeit</td></tr>
-          <tr><td><strong>Konformität</strong></td><td>sich zurücknehmen, Erwartungen erfüllen</td></tr>
-          <tr><td><strong>Tradition</strong></td><td>Respekt vor dem, was gewachsen ist</td></tr>
-          <tr><td><strong>Benevolenz</strong></td><td>Fürsorge für die Menschen im eigenen Umfeld</td></tr>
-          <tr><td><strong>Universalismus</strong></td><td>Gerechtigkeit, Toleranz, das große Ganze</td></tr>
-        </table>
-      </div>
-      <p>Die zwei großen Spannungsachsen: <strong>Offenheit für Wandel ↔ Bewahrung</strong> (Innovation gegen Verlässlichkeit) und <strong>Selbsterhöhung ↔ Selbsttranszendenz</strong> (Durchsetzen gegen Rücksicht nehmen).</p>
-      <blockquote><strong>Wenn du in einem inneren Konflikt steckst, ist das in aller Regel kein Charakterfehler. Es ist eine Achse.</strong></blockquote>
-
-      <div class="callout c-tun">
-        <p class="callout-label">✏️ Mach das</p>
-        <p>Schreib die zehn Werte auf einen Zettel. Streich sieben durch. Die drei, die übrig bleiben, sortiere. Dann schau auf deinen Konflikt: Welcher deiner drei steht dort unter Druck — und von welchem anderen?</p>
-      </div>
-      <div class="reflect">
-        <label>Meine drei Werte (sortiert)</label>
-        <textarea data-save="w-drei" rows="3" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
-      </div>
-      <div class="reflect">
-        <label>Welcher steht in meinem Konflikt unter Druck — und von welchem?</label>
-        <textarea data-save="w-druck" rows="3" placeholder="…"></textarea>
-      </div>
-
-      <h3>Verkündet und gelebt: der Unterschied, der weh tut</h3>
-      <p>Chris Argyris und Donald Schön beobachteten Führungskräfte und stellten fest: Es gibt die Theorie, die jemand vertritt, und die Theorie, nach der jemand tatsächlich handelt — und die beiden sind oft erstaunlich weit auseinander.</p>
-      <ul>
-        <li>Die <strong>vertretene Theorie</strong> ist das, was du sagst, wenn man dich fragt, wie du führst. Sie ist ehrlich gemeint.</li>
-        <li>Die <strong>handlungsleitende Theorie</strong> ist das, was man rekonstruieren würde, wenn man dich ein halbes Jahr lang beobachten würde.</li>
-      </ul>
-      <p>Die Lücke zwischen beiden ist dir selbst meistens nicht zugänglich. <strong>Anderen schon.</strong></p>
-
-      <div class="callout c-denken">
-        <p class="callout-label">💭 Denk mal</p>
-        <p>Wenn dein Team gebeten würde, deine drei wichtigsten Werte zu benennen — nur aus der Beobachtung — welche drei würden sie nennen? Und wie weit ist das von deiner eigenen Liste entfernt?</p>
-      </div>
-
-      <h3>Das Wertequadrat (Schulz von Thun)</h3>
-      <p>Eine Tugend ist nur dann eine Tugend, wenn sie in Balance mit einer Schwestertugend steht. Ohne diese Balance kippt sie.</p>
-      <div class="quadrat">
-        <div class="q-cell q-top">Wertschätzung</div>
-        <div class="q-cell q-top">Klarheit</div>
-        <div class="q-arrow" style="grid-column:1/-1">↕ Gegensatz ↕</div>
-        <div class="q-cell q-bot">Schroffheit</div>
-        <div class="q-cell q-bot">Kuschelkurs</div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Wert</th><th>Schwesterwert</th><th>Übertreibung links</th><th>Übertreibung rechts</th></tr>
-          <tr><td>Vertrauen</td><td>Kontrolle</td><td>Naivität</td><td>Mikromanagement</td></tr>
-          <tr><td>Fürsorge</td><td>Eigenverantwortung fördern</td><td>Bemuttern</td><td>Kälte</td></tr>
-          <tr><td>Verlässlichkeit</td><td>Flexibilität</td><td>Sturheit</td><td>Beliebigkeit</td></tr>
-        </table>
-      </div>
-      <blockquote>In einem Konflikt siehst du beim anderen fast immer die <strong>untere Ecke</strong> — und bei dir selbst die obere. Beide haben recht, und beide sehen nur die Hälfte.</blockquote>
-
-      <div class="callout c-bauen">
-        <p class="callout-label">🧱 Bau das</p>
-        <p>Nimm vier Steine in vier Farben und leg sie als Quadrat. Oben links dein Wert, oben rechts seine Schwester, unten die beiden Übertreibungen. Dann stell eine kleine Figur dahin, wo du in deinem Konflikt gerade stehst. Und eine zweite dahin, wo dein Gegenüber dich vermutlich sieht. Der Abstand zwischen den Figuren ist dein eigentliches Thema.</p>
-      </div>
-
-      <h3>Wertekollisionen löst man nicht. Man entscheidet sie.</h3>
-      <p>Wenn zwei deiner Werte kollidieren, gibt es keine Lösung, bei der beide vollständig bedient werden. Was es gibt, ist eine <strong>Entscheidung mit Würdigung</strong>:</p>
-      <ol>
-        <li><strong>Benennen.</strong> Welche zwei Werte stehen hier gegeneinander?</li>
-        <li><strong>Priorisieren — für diesen Fall.</strong> Nicht für immer.</li>
-        <li><strong>Den zurückgestellten Wert würdigen.</strong> Wie bediene ich ihn trotzdem, in kleinerer Form?</li>
-        <li><strong>Transparent machen.</strong> „Ich habe mich hier für X entschieden, obwohl mir Y genauso wichtig ist" — einer der stärksten Sätze, die eine Führungskraft sagen kann.</li>
-      </ol>
-      <p>Schritt 3 ist der, den fast alle überspringen. Er verhindert, dass du dich hinterher wie ein Verräter an dir selbst fühlst.</p>
+    <div class="callout c-denken" style="margin-top:1.4rem">
+      <p class="callout-label">💭 Jetzt: alle vier Fotos nebeneinander</p>
+      <p>Was haben sie gemeinsam? Bei den meisten Menschen taucht eine Farbe, eine Figur oder eine Form in mehreren Modellen auf — unbeabsichtigt. Finde sie. Und frag dich: Was bedeutet sie?</p>
     </div>
-  </section>
+  </div>
+</div>
+</div>
 
-  <!-- ── TEIL 3: KONFLIKTE ─────────────────────────── -->
-  <section id="konflikte">
-    <div class="page-wrap">
-      <div class="part-header">
-        <span class="part-num">Teil 3</span>
-        <h2>Konflikte</h2>
-      </div>
+<!-- ════════════════════════════════════════════════════
+     TAB 2 — WERTE
+════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-werte">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 2</p>
+    <h2>Werte</h2>
+    <p class="tagline">„Man weiß, was man wirklich wert ist, wenn es etwas kostet."</p>
+  </div>
 
-      <h3>Was ein Konflikt ist (und was nicht)</h3>
-      <p>Friedrich Glasl definiert sinngemäß: Ein <strong>sozialer Konflikt</strong> ist eine Interaktion, bei der es Unvereinbarkeiten im Denken, Fühlen oder Wollen gibt — und bei der mindestens eine Seite diese Unvereinbarkeit so erlebt, dass sie sich durch die andere beeinträchtigt fühlt.</p>
-      <ul>
-        <li>Unterschiedliche Meinungen sind kein Konflikt. Erst wenn jemand das Erleben hat, durch den anderen behindert zu werden, wird es einer.</li>
-        <li>Ein Konflikt braucht nur eine Seite, die ihn erlebt.</li>
-        <li>Es geht um Erleben, nicht um Fakten. Deshalb bringt die Frage „Wer hat recht?" so selten etwas.</li>
-      </ul>
+  <div class="section">
+    <p class="lede">Werte sind keine Dekorationselemente für das Leitbild. Sie sind das, wonach du tatsächlich handelst — auch wenn du das nicht weißt.</p>
+    <p>Werte sind <strong>übersituationale Ziele</strong>, die dir sagen, was wichtiger ist als etwas anderes. Drei Dinge daran sind entscheidend: Sie sind keine Regeln, sie sind sortiert, und sie widersprechen sich strukturell. Das ist kein Zufall — und der wichtigste Punkt.</p>
 
-      <h3>Heiß und kalt</h3>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Typ</th><th>Wie er sich zeigt</th><th>Was hilft</th></tr>
-          <tr><td><strong>Heiß</strong></td><td>Laut, Diskussion, Streit — Energie ist noch im System</td><td>Struktur, Moderation, Sachebene herstellen</td></tr>
-          <tr><td><strong>Kalt</strong></td><td>Still, man geht sich aus dem Weg, höfliche Leere — Hoffnung ist weg</td><td>Wärme, Einzelkontakt, erst wieder ins Gespräch kommen</td></tr>
-        </table>
-      </div>
-      <p>Die meisten Konflikte, die im Workshop gebaut werden, sind kalt. Das ist kein Zufall — heiße Konflikte lösen sich häufiger von selbst.</p>
+    <h3>Der Wertekreis (Schwartz, 1992)</h3>
+    <p>Der israelische Sozialpsychologe Shalom Schwartz hat über Jahrzehnte in mehr als 80 Ländern untersucht, welche Werte Menschen haben. Es sind überall ungefähr dieselben — und sie stehen in denselben Spannungsbeziehungen zueinander.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Wert</th><th>Worum es geht</th><th>Gegenüber</th></tr>
+        <tr><td><strong>Selbstbestimmung</strong></td><td>eigenständig denken, wählen, erkunden</td><td>Konformität / Tradition</td></tr>
+        <tr><td><strong>Stimulation</strong></td><td>Abwechslung, Herausforderung, Neues</td><td>Sicherheit</td></tr>
+        <tr><td><strong>Leistung</strong></td><td>persönlicher Erfolg durch Kompetenz</td><td>Benevolenz</td></tr>
+        <tr><td><strong>Macht</strong></td><td>Status, Kontrolle über Menschen und Mittel</td><td>Universalismus</td></tr>
+        <tr><td><strong>Sicherheit</strong></td><td>Stabilität, Ordnung, Verlässlichkeit</td><td>Stimulation</td></tr>
+        <tr><td><strong>Konformität</strong></td><td>Erwartungen erfüllen, sich zurücknehmen</td><td>Selbstbestimmung</td></tr>
+        <tr><td><strong>Benevolenz</strong></td><td>Fürsorge für die eigene Gruppe</td><td>Leistung / Macht</td></tr>
+        <tr><td><strong>Universalismus</strong></td><td>Gerechtigkeit, das große Ganze</td><td>Macht</td></tr>
+      </table>
+    </div>
+    <blockquote><p><strong>Wenn du in einem inneren Konflikt steckst, ist das kein Charakterfehler. Es ist eine Achse.</strong> Die zwei großen Spannungsachsen: Offenheit für Wandel ↔ Bewahrung. Selbsterhöhung ↔ Selbsttranszendenz.</p></blockquote>
 
-      <div class="callout c-denken">
-        <p class="callout-label">💭 Denk mal</p>
-        <p>Ist dein Konflikt heiß oder kalt? Und falls kalt: Wann war er das letzte Mal heiß?</p>
-      </div>
+    <div class="studs"><div class="stud"></div><div class="stud red"></div><div class="stud blue"></div><div class="stud green"></div><div class="stud"></div></div>
 
-      <h3>Die neun Stufen der Eskalation (Glasl)</h3>
-      <p>Das Modell zeigt, <strong>welche Intervention auf welcher Stufe noch funktioniert</strong> — und ab wann du es nicht mehr allein machen solltest.</p>
+    <h3>Das Wertequadrat (Schulz von Thun)</h3>
+    <p>Eine Tugend ist nur dann eine Tugend, wenn sie in Balance mit einer Schwestertugend steht. Ohne diese Balance kippt sie in ihre Übertreibung.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Wert</th><th>Schwesterwert</th><th>Übertreibung links</th><th>Übertreibung rechts</th></tr>
+        <tr><td>Klarheit</td><td>Wertschätzung</td><td>Schroffheit</td><td>Kuschelkurs</td></tr>
+        <tr><td>Vertrauen</td><td>Kontrolle</td><td>Naivität</td><td>Mikromanagement</td></tr>
+        <tr><td>Fürsorge</td><td>Eigenverantwortung fördern</td><td>Bemuttern</td><td>Kälte</td></tr>
+        <tr><td>Verlässlichkeit</td><td>Flexibilität</td><td>Sturheit</td><td>Beliebigkeit</td></tr>
+      </table>
+    </div>
+    <div class="callout c-warn">
+      <p class="callout-label">🚨 Sabotage-Warnung</p>
+      <p>In einem Konflikt siehst du beim anderen fast immer die <strong>untere Ecke des Quadrats</strong> — und bei dir selbst die obere. Beide haben recht, und beide sehen nur die Hälfte. Das ist kein Vorwurf. Das ist Anatomie.</p>
+    </div>
 
-      <div class="esc-block">
-        <span class="esc-label esc-win">Ebene 1: Win-Win — Stufen 1–3 — Du kannst selbst handeln</span>
-        <div class="table-wrap">
-          <table>
-            <tr><th>Stufe</th><th>Was passiert</th></tr>
-            <tr><td><strong>1 — Verhärtung</strong></td><td>Standpunkte verhärten sich, aber beide wollen noch eine Lösung</td></tr>
-            <tr><td><strong>2 — Debatte</strong></td><td>Schwarz-Weiß-Denken, es geht um Überlegenheit im Argument</td></tr>
-            <tr><td><strong>3 — Taten statt Worte</strong></td><td>Man handelt, vollendete Tatsachen, Empathie geht verloren</td></tr>
-          </table>
-        </div>
-      </div>
-      <div class="esc-block">
-        <span class="esc-label esc-lose">Ebene 2: Win-Lose — Stufen 4–6 — Externe Begleitung nötig</span>
-        <div class="table-wrap">
-          <table>
-            <tr><th>Stufe</th><th>Was passiert</th></tr>
-            <tr><td><strong>4 — Images & Koalitionen</strong></td><td>Es geht ums Image, man sucht Verbündete</td></tr>
-            <tr><td><strong>5 — Gesichtsverlust</strong></td><td>Öffentliche Demontage — hier passiert etwas Unumkehrbares</td></tr>
-            <tr><td><strong>6 — Drohstrategien</strong></td><td>Ultimaten, die Eskalation gewinnt Eigendynamik</td></tr>
-          </table>
-        </div>
-      </div>
-      <div class="esc-block">
-        <span class="esc-label esc-both">Ebene 3: Lose-Lose — Stufen 7–9 — Schiedsverfahren / Machteingriff</span>
-        <div class="table-wrap">
-          <table>
-            <tr><th>Stufe</th><th>Was passiert</th></tr>
-            <tr><td><strong>7 — Begrenzte Vernichtung</strong></td><td>Schaden beim anderen wird zum Ziel</td></tr>
-            <tr><td><strong>8 — Zersplitterung</strong></td><td>Zerstörung der Strukturen der Gegenseite</td></tr>
-            <tr><td><strong>9 — Gemeinsam in den Abgrund</strong></td><td>Eigener Untergang wird in Kauf genommen</td></tr>
-          </table>
-        </div>
-      </div>
-      <blockquote><strong>Die wichtigste Frage ist: Kann ich das noch allein, oder brauche ich jemanden von außen?</strong> Die Antwort kippt zwischen Stufe 3 und 4.</blockquote>
+    <div class="studs"><div class="stud small"></div><div class="stud small red"></div><div class="stud small blue"></div><div class="stud small green"></div><div class="stud small"></div><div class="stud small red"></div></div>
 
-      <div class="callout c-tun">
-        <p class="callout-label">✏️ Mach das</p>
-        <p>Ordne deinen Konflikt einer Stufe zu. Dann frag dich: Was war das Ereignis, mit dem die letzte Stufe überschritten wurde? Meistens gibt es einen konkreten Moment.</p>
-      </div>
-      <div class="reflect">
-        <label>Mein Konflikt auf der Eskalationstreppe — Stufe und Ereignis</label>
-        <textarea data-save="k-stufe" rows="3" placeholder="Stufe … weil …"></textarea>
-      </div>
+    <h3>Verkündet und gelebt (Argyris &amp; Schön, 1974)</h3>
+    <p>Es gibt die Theorie, die jemand vertritt — und die Theorie, nach der jemand tatsächlich handelt. Die Lücke zwischen beiden ist dir selbst meistens nicht zugänglich. <strong>Anderen schon.</strong></p>
+    <div class="callout c-fact">
+      <p class="callout-label">🔬 Kontra-intuitiv</p>
+      <p>Argyris und Schön beobachteten: Führungskräfte, die das meiste über gute Führung sagten, hatten oft die größte Lücke zwischen Theorie und Praxis — weil das Reden über Werte das tatsächliche Handeln danach ersetzte.</p>
+    </div>
 
-      <h3>Worum es wirklich geht: der Eisberg</h3>
-      <p>Über Wasser liegt die <strong>Sachebene</strong>: Zahlen, Dienstpläne, Zuständigkeiten. Darunter die <strong>Beziehungsebene</strong>: Anerkennung, Respekt, Angst, Kränkung.</p>
-      <p>Du erkennst einen versteckten Beziehungskonflikt an drei Signalen:</p>
-      <ul>
-        <li>Die Intensität passt nicht zum Thema (es geht um einen Parkplatz, und jemand ist den Tränen nahe).</li>
-        <li>Es gibt eine Lösung, und sie wird trotzdem abgelehnt — mit immer neuen Begründungen.</li>
-        <li>Dasselbe Thema kommt in anderer Verkleidung wieder.</li>
-      </ul>
-      <p>In allen drei Fällen ist Weiterargumentieren Energieverschwendung. Was hilft: „Ich habe den Eindruck, es geht hier gerade um mehr als um den Dienstplan. Täusche ich mich?"</p>
+    <h3>Wertekollisionen löst man nicht. Man entscheidet sie.</h3>
+    <ol>
+      <li><strong>Benennen.</strong> Welche zwei Werte stehen gegeneinander?</li>
+      <li><strong>Priorisieren — für diesen Fall.</strong> Nicht für immer.</li>
+      <li><strong>Den zurückgestellten Wert würdigen.</strong> Wie bediene ich ihn trotzdem, in kleinerer Form?</li>
+      <li><strong>Transparent machen.</strong> „Ich habe mich für X entschieden, obwohl mir Y genauso wichtig ist."</li>
+    </ol>
+    <p>Schritt 3 ist der, den fast alle überspringen. Er verhindert, dass du dich hinterher wie ein Verräter an dir selbst fühlst.</p>
+  </div>
 
-      <h3>Konfliktstile (Thomas-Kilmann)</h3>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Stil</th><th>Durchsetzung</th><th>Kooperation</th><th>Passt, wenn …</th></tr>
-          <tr><td><strong>Durchsetzen</strong></td><td>hoch</td><td>niedrig</td><td>es schnell gehen muss, bei Sicherheitsfragen</td></tr>
-          <tr><td><strong>Nachgeben</strong></td><td>niedrig</td><td>hoch</td><td>dir die Sache wenig, der Beziehung viel bedeutet</td></tr>
-          <tr><td><strong>Vermeiden</strong></td><td>niedrig</td><td>niedrig</td><td>die Sache trivial ist, Emotionen zu hoch</td></tr>
-          <tr><td><strong>Kompromiss</strong></td><td>mittel</td><td>mittel</td><td>Zeit knapp, beide Seiten können abgeben</td></tr>
-          <tr><td><strong>Kooperieren</strong></td><td>hoch</td><td>hoch</td><td>Sache wichtig genug, beide brauchen die Lösung</td></tr>
-        </table>
+  <div class="section">
+    <h3>Deine Reflexion</h3>
+    <div class="field"><label>Meine drei wichtigsten Werte (sortiert)</label><textarea data-save="w-drei" rows="3" placeholder="1. …&#10;2. …&#10;3. …"></textarea></div>
+    <div class="field"><label>In meinem Konflikt stehen diese zwei gegeneinander</label><textarea data-save="w-konflikt" placeholder="… gegen …"></textarea></div>
+    <div class="field"><label>Den zurückgestellten Wert würde ich trotzdem so bedienen</label><textarea data-save="w-rueck" placeholder="…"></textarea></div>
+    <div class="callout c-bauen">
+      <p class="callout-label">🧱 Bau das</p>
+      <p>Nimm vier Steine in vier Farben und leg sie als Quadrat. Oben dein Wert und seine Schwester, unten die Übertreibungen. Stell eine Figur dahin, wo du gerade stehst — und eine zweite dahin, wo dein Gegenüber dich sieht. Der Abstand zwischen den Figuren ist dein eigentliches Thema.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     TAB 3 — KONFLIKTE
+════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-konflikte">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 3</p>
+    <h2>Konflikte</h2>
+    <p class="tagline">„Der Konflikt ist nicht das Problem. Er ist das Signal."</p>
+  </div>
+
+  <div class="section">
+    <p class="lede">Ein sozialer Konflikt (Glasl) liegt vor, wenn mindestens eine Seite das Handeln der anderen als Beeinträchtigung erlebt. Es reicht eine Seite.</p>
+    <div class="callout c-fact">
+      <p class="callout-label">🔬 Neurobiologie des Konflikts — SCARF (David Rock, 2008)</p>
+      <p>Soziale Bedrohungen aktivieren <strong>dieselben Gehirnareale wie physischer Schmerz</strong> (Eisenberger, UCLA, 2003). Das Gehirn unterscheidet nicht zwischen „Du hast meinen Parkplatz weggenommen" und „Ein Bär verfolgt mich." Beides: Bedrohungsreaktion. Beides: eingeschränkter Präfrontalkortex. Beides: schlechteres Denken, weniger Empathie, mehr Tunnel.</p>
+    </div>
+
+    <h3>Das SCARF-Modell</h3>
+    <p>Fünf soziale Dimensionen, bei deren Verletzung das Gehirn in Bedrohungsmodus schaltet:</p>
+    <div class="scarf-grid">
+      <div class="scarf-card"><div class="scarf-letter">S</div><div class="scarf-name">Status</div><div class="scarf-desc">Relative Bedeutung. Trigger: öffentliche Kritik, Degradierung, „Ich erkläre dir das kurz."</div></div>
+      <div class="scarf-card"><div class="scarf-letter">C</div><div class="scarf-name">Certainty</div><div class="scarf-desc">Vorhersagbarkeit. Trigger: Restrukturierung, wechselnde Prioritäten, keine Info.</div></div>
+      <div class="scarf-card"><div class="scarf-letter">A</div><div class="scarf-name">Autonomy</div><div class="scarf-desc">Kontrolle. Trigger: Mikromanagement, keine Wahlmöglichkeit.</div></div>
+      <div class="scarf-card"><div class="scarf-letter">R</div><div class="scarf-name">Relatedness</div><div class="scarf-desc">Zugehörigkeit. Trigger: Ausschluss, Vertrauensbruch, Grüppchenbildung.</div></div>
+      <div class="scarf-card"><div class="scarf-letter">F</div><div class="scarf-name">Fairness</div><div class="scarf-desc">Gerechtigkeit. Trigger: intransparente Entscheidungen, Ungleichbehandlung.</div></div>
+    </div>
+    <blockquote><p>Menschen kämpfen um Status wie andere um Geld — und oft ist ihnen das selbst nicht bewusst.</p></blockquote>
+
+    <div class="studs"><div class="stud red"></div><div class="stud red"></div><div class="stud red"></div><div class="stud"></div><div class="stud"></div></div>
+
+    <h3>Die neun Stufen der Eskalation (Glasl)</h3>
+    <div class="tbl-wrap">
+      <table class="th-red">
+        <tr><th>Stufe</th><th>Was passiert</th><th>Wer kann noch helfen</th></tr>
+        <tr><td style="background:var(--green-bg);font-weight:800">1 — Verhärtung</td><td>Standpunkte verhärten, beide wollen noch eine Lösung</td><td rowspan="3" style="background:var(--green-bg);text-align:center;vertical-align:middle;font-weight:700;color:var(--green)">Du selbst</td></tr>
+        <tr><td style="background:var(--green-bg);font-weight:800">2 — Debatte</td><td>Schwarz-Weiß-Denken, es geht um Überlegenheit im Argument</td></tr>
+        <tr><td style="background:var(--green-bg);font-weight:800">3 — Taten</td><td>Vollendete Tatsachen, Empathie geht verloren</td></tr>
+        <tr><td style="background:var(--orange-bg);font-weight:800">4 — Koalitionen</td><td>Man sucht Verbündete, es geht ums Image</td><td rowspan="3" style="background:var(--orange-bg);text-align:center;vertical-align:middle;font-weight:700;color:var(--orange)">Externe Begleitung</td></tr>
+        <tr><td style="background:var(--orange-bg);font-weight:800">5 — Gesichtsverlust</td><td>Öffentliche Demontage — hier passiert Unumkehrbares</td></tr>
+        <tr><td style="background:var(--orange-bg);font-weight:800">6 — Drohungen</td><td>Ultimaten, Eskalation gewinnt Eigendynamik</td></tr>
+        <tr><td style="background:var(--red-bg);font-weight:800">7–9</td><td>Begrenzte Vernichtung → Zersplitterung → Gemeinsam in den Abgrund</td><td style="background:var(--red-bg);text-align:center;vertical-align:middle;font-weight:700;color:var(--red)">Schiedsverfahren / Machteingriff</td></tr>
+      </table>
+    </div>
+    <div class="callout c-yellow">
+      <p class="callout-label">💡 Die eine Frage</p>
+      <p><strong>Kann ich das noch allein, oder brauche ich jemanden von außen?</strong> Die Antwort kippt zwischen Stufe 3 und 4. Stufe 9 hat noch nie jemand bereut. Hat auch nie jemand überlebt — zumindest nicht die Beziehung.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Das Drama-Dreieck (Karpman, 1968)</h3>
+    <p>Wenn ein Konflikt sich im Kreis dreht, spielen meist alle Beteiligten wechselnd drei Rollen — ohne es zu wissen.</p>
+    <div class="dreieck">
+      <div class="drei-card opfer">
+        <div class="drei-role">😔 Opfer</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.4rem">„Ich kann nicht, es passiert mir immer."</p>
+        <ul><li>Wartet auf Rettung</li><li>Passive Sprache</li><li>Gibt Verantwortung ab</li><li>„Mit diesem Team ist das nicht möglich."</li></ul>
       </div>
-      <div class="callout c-denken">
-        <p class="callout-label">💭 Denk mal</p>
-        <p>Welcher der fünf Stile fehlt in deinem Repertoire fast vollständig? Und was würde in deinem aktuellen Konflikt passieren, wenn du ausgerechnet den einmal benutzt?</p>
+      <div class="drei-card taeter">
+        <div class="drei-role">😤 Täter</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.4rem">„Ich muss Recht haben, andere sind schuld."</p>
+        <ul><li>Kritisiert, belehrt, entwertet</li><li>Öffentliche Kritik</li><li>„In meiner Abteilung läuft das so."</li></ul>
+      </div>
+      <div class="drei-card retter">
+        <div class="drei-role">🦸 Retter</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.4rem">„Ohne mich geht das nicht."</p>
+        <ul><li>Hilft ungefragt</li><li>Erledigt Aufgaben der anderen selbst</li><li>Schafft Abhängigkeit</li></ul>
       </div>
     </div>
-  </section>
+    <div class="callout c-warn">
+      <p class="callout-label">🚨 Das Tückische</p>
+      <p>Alle drei Rollen fühlen sich zu 100 % berechtigt an. Und meistens spielt man alle drei — nur zu verschiedenen Zeiten. Der Retter wird zum Opfer, wenn sein Einsatz nicht gewürdigt wird.</p>
+    </div>
+    <div class="callout c-gut">
+      <p class="callout-label">✅ Ausstieg: Winner's Triangle (Choy, 1990)</p>
+      <p><strong>Opfer → Verletzlicher:</strong> Fühlt, bittet um Hilfe, übernimmt Verantwortung.<br>
+      <strong>Täter → Durchsetzungsfähiger:</strong> Setzt klare Grenzen ohne Angriff.<br>
+      <strong>Retter → Fürsorglich:</strong> Fragt erst — „Hast du mich um Hilfe gebeten?" — und hilft wenn gebeten.</p>
+    </div>
 
-  <!-- ── TEIL 4: LÜCKE ─────────────────────────────── -->
-  <section id="luecke">
-    <div class="page-wrap">
-      <div class="part-header">
-        <span class="part-num">Teil 4</span>
-        <h2>Die Lücke zwischen Wissen und Tun</h2>
+    <div class="studs"><div class="stud blue"></div><div class="stud blue"></div><div class="stud"></div><div class="stud red"></div><div class="stud red"></div></div>
+
+    <h3>Die vier apokalyptischen Reiter (Gottman, 1994)</h3>
+    <p>Gottmans Forschung an Paaren — empirisch auf Arbeitskontexte übertragen: Diese vier Kommunikationsmuster sind die verlässlichsten Prädiktoren dafür, dass eine Beziehung scheitert.</p>
+    <div class="reiter-grid">
+      <div class="reiter-card">
+        <div class="reiter-icon">😤</div>
+        <div class="reiter-name">Kritik</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">Angriff auf Charakter statt auf Verhalten.</p>
+        <div class="reiter-bad">„Du vergisst immer alles. Wie soll das gehen?"</div>
+        <div class="reiter-good">Beschwerde statt Kritik: spezifisches Verhalten + Auswirkung + Wunsch.</div>
       </div>
-
-      <h3>Warum Wissen nicht reicht</h3>
-      <p>Jeffrey Pfeffer und Robert Sutton haben dafür einen Begriff geprägt: die <strong>Knowing-Doing-Gap</strong>. Mehr Wissen schließt diese Lücke nicht — es verbreitert sie eher, weil es ein weiteres Argument dafür liefert, dass man es ja eigentlich besser weiß.</p>
-      <blockquote><strong>Das Wissen ist nicht das knappe Gut. Mut ist das knappe Gut.</strong> Und Mut ist keine Eigenschaft, sondern eine Rechnung — du gehst ein Risiko ein, wenn der erwartete Gewinn das Verlustrisiko übersteigt.</blockquote>
-
-      <h3>Die konkurrierende Verpflichtung (Kegan &amp; Lahey)</h3>
-      <p>Wenn Menschen einen Vorsatz immer wieder nicht umsetzen, liegt das nicht an fehlender Disziplin. Es liegt daran, dass sie <strong>gleichzeitig eine zweite, unsichtbare Verpflichtung</strong> haben, die der ersten direkt entgegensteht. Das Verhalten ist dann nicht irrational — es ist ein perfekt funktionierendes Immunsystem.</p>
-
-      <h3>Deine Immunitätskarte</h3>
-      <div class="imm-grid">
-        <div class="imm-col">
-          <div class="imm-col-num">1</div>
-          <div class="imm-col-title">Mein Verbesserungsziel</div>
-          <p class="example">„Ich will Konflikte ansprechen, solange sie klein sind."</p>
-          <textarea data-save="imm-1" rows="4" placeholder="Ich will …"></textarea>
-        </div>
-        <div class="imm-col">
-          <div class="imm-col-num">2</div>
-          <div class="imm-col-title">Was ich stattdessen tue (oder lasse)</div>
-          <p class="example">„Ich warte ab. Ich spreche mit Dritten statt mit der Person."</p>
-          <textarea data-save="imm-2" rows="4" placeholder="Ehrliche Liste des tatsächlichen Verhaltens …"></textarea>
-        </div>
-        <div class="imm-col">
-          <div class="imm-col-num">3</div>
-          <div class="imm-col-title">Meine konkurrierende Verpflichtung</div>
-          <p class="example">„Ich bin auch verpflichtet, als jemand zu gelten, mit dem man gut auskommt."</p>
-          <textarea data-save="imm-3" rows="4" placeholder="Ich bin auch verpflichtet, …"></textarea>
-        </div>
-        <div class="imm-col">
-          <div class="imm-col-num">4</div>
-          <div class="imm-col-title">Meine große Annahme</div>
-          <p class="example">„Ich nehme an, dass klare Kritik die Beziehung beschädigt."</p>
-          <textarea data-save="imm-4" rows="4" placeholder="Ich nehme an, dass …"></textarea>
-        </div>
+      <div class="reiter-card gefaehrlich">
+        <div class="reiter-icon">🔥</div>
+        <div class="reiter-name">Verachtung ← gefährlichste</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">Kritik + moralische Überlegenheit. Sarkasmus, Augenrollen, Spott.</p>
+        <div class="reiter-bad">„Natürlich hat er das wieder nicht kapiert." / Augenrollen.</div>
+        <div class="reiter-good">Magic Ratio: min. 5 positive Interaktionen auf 1 negative. Kultur der Wertschätzung aufbauen.</div>
       </div>
-      <p><strong>Die Pointe:</strong> Du musst die große Annahme nicht widerlegen. Du musst sie <strong>testen</strong> — mit einem kleinen, sicheren Experiment. Nicht „Ich spreche ab sofort alles an", sondern: <em>eine einzige kleine Sache bei einer Person, bei der das Risiko überschaubar ist</em>. Und dann: Was passiert tatsächlich? Nicht, was ich befürchte.</p>
-
-      <div class="callout c-bauen">
-        <p class="callout-label">🧱 Bau das</p>
-        <p>Bau deine große Annahme. Nur sie. Ein Modell, das ausdrückt: <em>Ich nehme an, dass …</em> Und dann bau daneben, in einer anderen Farbe, das kleine Experiment, mit dem du sie testen willst. Stell beide nebeneinander auf deinen Schreibtisch.</p>
+      <div class="reiter-card">
+        <div class="reiter-icon">🛡️</div>
+        <div class="reiter-name">Abwehr</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">Gegenanklage, Unschuldslamm, „Ja, aber…"</p>
+        <div class="reiter-bad">„Ich hab das doch so klar gesagt!" (als Antwort auf Kritik)</div>
+        <div class="reiter-good">Einen kleinen Teil Verantwortung übernehmen: „Da hast du recht, ich hätte früher nachfragen sollen."</div>
       </div>
-
-      <h3>Open Mind, Open Heart, Open Will (Scharmer)</h3>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Die Stimme …</th><th>… sagt</th><th>Die Haltung dagegen</th></tr>
-          <tr><td>des Urteils</td><td>„Das kenne ich schon."</td><td><strong>Open Mind</strong> — zuhören ohne einzuordnen</td></tr>
-          <tr><td>des Zynismus</td><td>„Da ändert sich sowieso nichts."</td><td><strong>Open Heart</strong> — sich berühren lassen</td></tr>
-          <tr><td>der Angst</td><td>„Wenn ich das zulasse, muss ich etwas ändern."</td><td><strong>Open Will</strong> — loslassen, was war</td></tr>
-        </table>
-      </div>
-      <p>Selbstcheck vor einem schwierigen Gespräch: <em>Habe ich schon entschieden, was dabei herauskommt?</em> (Mind) — <em>Was steht für die andere Person auf dem Spiel?</em> (Heart) — <em>Was bin ich bereit aufzugeben?</em> (Will)</p>
-
-      <h3>Wenn-dann: die kleinste wirksame Einheit (Gollwitzer)</h3>
-      <p>Statt sich ein Ziel vorzunehmen: im Voraus festlegen, <strong>bei welchem konkreten Auslöser welches konkrete Verhalten</strong> folgt.</p>
-      <p>Drei Qualitätskriterien: Das Wenn ist beobachtbar. Das Dann ist klein. Es passt in die nächsten vierzehn Tage.</p>
-      <div class="wenndann">
-        <span class="wd-label">Wenn …</span>
-        <input type="text" class="wd-input" data-save="wd-wenn" placeholder="konkrete, beobachtbare Situation …" aria-label="Wenn-Bedingung">
-        <span class="wd-label">… dann …</span>
-        <input type="text" class="wd-input" data-save="wd-dann" placeholder="kleiner, konkreter Schritt …" aria-label="Dann-Handlung">
+      <div class="reiter-card">
+        <div class="reiter-icon">🧱</div>
+        <div class="reiter-name">Mauern</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">Rückzug, einsilbig, Dienst nach Vorschrift, schweigen in Meetings.</p>
+        <div class="reiter-bad">E-Mails nicht beantworten. Im Meeting aus dem Fenster schauen.</div>
+        <div class="reiter-good">Erst physiologisch beruhigen (Herzschlag &gt;100 BPM = denkst du buchstäblich schlechter). Dann Gespräch.</div>
       </div>
     </div>
-  </section>
 
-  <!-- ── TEIL 5: WERKZEUG ──────────────────────────── -->
-  <section id="werkzeug">
-    <div class="page-wrap">
-      <div class="part-header">
-        <span class="part-num">Teil 5</span>
-        <h2>Werkzeugkasten</h2>
-        <p>Das hier ist der Teil zum Nachschlagen. Kein Hintergrund, nur Handwerk.</p>
-      </div>
-
-      <h3>Das klärende Gespräch vorbereiten</h3>
-      <p>Zwanzig Minuten Vorbereitung verändern ein schwieriges Gespräch mehr als jede Gesprächstechnik.</p>
-      <ol>
-        <li><strong>Was will ich erreichen?</strong> Ein Satz. Wenn du mehr als einen brauchst, hast du mehr als ein Gespräch.</li>
-        <li><strong>Was ist meine Beobachtung — ohne Bewertung?</strong> Was hätte eine Kamera aufgezeichnet? „Du bist unzuverlässig" ist keine Beobachtung. „Die Übergabe war in den letzten drei Wochen viermal nicht dokumentiert" ist eine.</li>
-        <li><strong>Was löst das bei mir aus?</strong> Für dich, nicht unbedingt fürs Gespräch. Aber wenn du es nicht weißt, leckt es rein.</li>
-        <li><strong>Was könnte das Anliegen der anderen Person sein?</strong> Nicht ihre Ausrede — ihr legitimes Interesse.</li>
-        <li><strong>Was ist mein Wertequadrat hier?</strong> Welchen Wert vertrete ich — und welche Schwestertugend fehlt mir?</li>
-        <li><strong>Was ist verhandelbar, was nicht?</strong> Vorher festlegen. Im Gespräch ist es zu spät.</li>
-        <li><strong>Wie fange ich an?</strong> Den ersten Satz schreibst du auf. Er entscheidet über die ersten fünf Minuten.</li>
-      </ol>
-
-      <h3>Vier Sätze, die Konflikte öffnen</h3>
-      <div class="callout c-bauen" style="margin-bottom:.8rem">
-        <p><strong>„Ich habe den Eindruck, wir reden gerade über zwei verschiedene Dinge. Darf ich sagen, worüber ich rede?"</strong><br><span style="font-size:.88rem;opacity:.8">Trennt Sach- und Beziehungsebene, ohne jemanden zu beschuldigen.</span></p>
-      </div>
-      <div class="callout c-bauen" style="margin-bottom:.8rem">
-        <p><strong>„Was müsste passieren, damit das für dich in Ordnung wäre?"</strong><br><span style="font-size:.88rem;opacity:.8">Verschiebt von Problem zu Bedingung. Die Antwort ist oft überraschend klein.</span></p>
-      </div>
-      <div class="callout c-bauen" style="margin-bottom:.8rem">
-        <p><strong>„Mir ist beides wichtig — X und Y. Ich habe mich hier für X entschieden. Das heißt nicht, dass Y keine Rolle spielt."</strong><br><span style="font-size:.88rem;opacity:.8">Die transparente Wertekollision. Macht dich lesbar statt widersprüchlich.</span></p>
-      </div>
-      <div class="callout c-bauen">
-        <p><strong>„Ich glaube, ich habe da einen Fehler gemacht."</strong><br><span style="font-size:.88rem;opacity:.8">Der wirksamste Satz von allen, und der am seltensten benutzte. Kostet weniger Autorität, als fast alle befürchten.</span></p>
-      </div>
-
-      <h3>Der Perspektivwechsel in drei Minuten</h3>
-      <p>Wenn du festhängst — nimm drei Blätter und setz dich nacheinander auf drei Stühle:</p>
-      <ol>
-        <li><strong>Ich.</strong> Was will ich, was fürchte ich, was brauche ich?</li>
-        <li><strong>Die andere Person.</strong> In der Ich-Form. <em>„Ich bin …, und in dieser Situation geht es mir darum, dass …"</em> — wirklich hineingehen, nicht wohlwollend tun.</li>
-        <li><strong>Die Beobachterin.</strong> Was sieht jemand, der beide mag und keine Interessen hat?</li>
-      </ol>
-
-      <h3>Der Zwei-Fragen-Check</h3>
-      <p>Wenn du in einer Situation nicht weißt, ob du eingreifen sollst:</p>
-      <ol>
-        <li><strong>Wird das von allein besser?</strong> Konflikte werden nicht von allein besser. Sie werden still.</li>
-        <li><strong>Bin ich hier Führungskraft oder Partei?</strong> Wenn du Partei bist, kannst du nicht moderieren. Dann brauchst du jemand anderen — das ist keine Niederlage, sondern Rollenklarheit.</li>
-      </ol>
+    <h3>Konfliktstile (Thomas-Kilmann)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Stil</th><th>Durchsetzung</th><th>Kooperation</th><th>Wann passend</th></tr>
+        <tr><td><strong>Durchsetzen</strong></td><td>hoch</td><td>niedrig</td><td>Sicherheitsfragen, Zeitdruck, klare Fakten</td></tr>
+        <tr><td><strong>Nachgeben</strong></td><td>niedrig</td><td>hoch</td><td>Beziehung wichtiger als Sache</td></tr>
+        <tr><td><strong>Vermeiden</strong></td><td>niedrig</td><td>niedrig</td><td>Sache trivial, Emotionen zu hoch</td></tr>
+        <tr><td><strong>Kompromiss</strong></td><td>mittel</td><td>mittel</td><td>Zeit knapp, beide können abgeben</td></tr>
+        <tr><td><strong>Kooperieren</strong></td><td>hoch</td><td>hoch</td><td>Sache und Beziehung beide wichtig</td></tr>
+      </table>
     </div>
-  </section>
+  </div>
 
-  <!-- ── TEIL 6: TRANSFER ──────────────────────────── -->
-  <section id="transfer">
-    <div class="page-wrap">
-      <div class="part-header">
-        <span class="part-num">Teil 6</span>
-        <h2>Dein Transfer</h2>
-      </div>
+  <div class="section">
+    <h3>Deine Reflexion</h3>
+    <div class="field"><label>Mein Konflikt auf der Eskalationstreppe — Stufe und Ereignis</label><textarea data-save="k-stufe" placeholder="Stufe … weil …"></textarea></div>
+    <div class="field"><label>Welche SCARF-Dimension ist verletzt — bei mir / beim anderen?</label><textarea data-save="k-scarf" placeholder="Bei mir: … / Beim anderen: …"></textarea></div>
+    <div class="field"><label>Erkenne ich eine der drei Drama-Rollen bei mir?</label><textarea data-save="k-drama" placeholder="…"></textarea></div>
+  </div>
+</div>
+</div>
 
-      <div class="reflect">
-        <label>Meine Situation — konkret, in einem Satz</label>
-        <textarea data-save="tr-situation" rows="3" placeholder="Die Situation, auf die sich alles bezieht …"></textarea>
-      </div>
+<!-- ════════════════════════════════════════════════════
+     TAB 4 — GFK
+════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-gfk">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 4</p>
+    <h2>Gewaltfreie Kommunikation</h2>
+    <p class="tagline">„GFK ist nicht nett. GFK ist ehrlich. Das ist ein Unterschied, der Mut erfordert."</p>
+  </div>
 
-      <h3>Mein Wenn-dann</h3>
-      <div class="wenndann">
-        <span class="wd-label">Wenn …</span>
-        <input type="text" class="wd-input" data-save="tr-wenn" placeholder="beobachtbarer Auslöser …">
-        <span class="wd-label">… dann …</span>
-        <input type="text" class="wd-input" data-save="tr-dann" placeholder="kleiner, konkreter Schritt …">
-      </div>
+  <div class="section">
+    <p class="lede">Marshall Rosenberg entwickelte GFK in den 1960ern als Mediator in Bürgerrechtskonflikten in den USA. Das Ziel: ehrliche Verbindung statt strategisches Überreden.</p>
 
-      <div class="reflect" style="margin-top:1.2rem">
-        <label>Mein erster Schritt — innerhalb der nächsten 14 Tage</label>
-        <textarea data-save="tr-schritt" rows="2" placeholder="…"></textarea>
-      </div>
-      <div class="reflect">
-        <label>Bis zum Datum</label>
-        <input type="date" data-save="tr-datum" style="font:inherit;padding:.5em .8em;border:2px solid var(--border);background:var(--bg);color:var(--ink);width:100%;max-width:280px">
-      </div>
-      <div class="reflect">
-        <label>Meine Zeugin / mein Zeuge aus der Gruppe</label>
-        <input type="text" data-save="tr-zeuge" placeholder="Name …" style="font:inherit;padding:.5em .8em;border:2px solid var(--border);background:var(--bg);color:var(--ink);width:100%;max-width:360px">
-      </div>
-
-      <h3>Der Vier-Wochen-Check</h3>
-      <p>Trag dir heute einen Termin in vier Wochen ein. Fünfzehn Minuten, allein, mit diesem Playbook.</p>
-      <ul class="checklist">
-        <li>Habe ich meinen ersten Schritt gemacht? Wenn nein — was kam dazwischen?</li>
-        <li>Was ist tatsächlich passiert, nicht was ich befürchtet hatte?</li>
-        <li>Hat meine große Annahme den Test überstanden?</li>
-        <li>Welche Stufe hat der Konflikt jetzt?</li>
-        <li>Was ist mein nächster kleinster Schritt?</li>
-      </ul>
-      <div class="reflect" style="margin-top:.8rem">
-        <label>Vier-Wochen-Check — Datum</label>
-        <input type="date" data-save="tr-4w" style="font:inherit;padding:.5em .8em;border:2px solid var(--border);background:var(--bg);color:var(--ink);width:100%;max-width:280px">
-      </div>
-
-      <h3>Der Vier-Monate-Check</h3>
-      <p>Noch ein Termin, weiter weg. Dann schaust du dir nur die vier Fotos an, ohne den Text zu lesen — und beantwortest eine einzige Frage:</p>
-      <div class="callout c-denken">
-        <p class="callout-label">💭 Denk mal</p>
-        <p><strong>Was würde ich heute anders bauen?</strong></p>
-      </div>
-      <div class="reflect">
-        <label>Vier-Monate-Check — Datum</label>
-        <input type="date" data-save="tr-4m" style="font:inherit;padding:.5em .8em;border:2px solid var(--border);background:var(--bg);color:var(--ink);width:100%;max-width:280px">
-      </div>
-
-      <h3 style="margin-top:2rem">Zum Weiterlesen</h3>
-      <ul>
-        <li><strong>Friedemann Schulz von Thun, <em>Miteinander reden</em> (Band 2)</strong> — das Wertequadrat. Das praktischste Buch auf dieser Liste.</li>
-        <li><strong>Friedrich Glasl, <em>Selbsthilfe in Konflikten</em></strong> — das Eskalationsmodell, kompakt.</li>
-        <li><strong>Robert Kegan &amp; Lisa Lahey, <em>Wie Veränderung gelingt</em></strong> — die konkurrierenden Verpflichtungen in voller Länge.</li>
-        <li><strong>Marshall Rosenberg, <em>Gewaltfreie Kommunikation</em></strong> — Beobachtung, Gefühl, Bedürfnis, Bitte. Das Handwerk dahinter ist gut.</li>
-        <li><strong>Chris Argyris, <em>Overcoming Organizational Defenses</em></strong> — zur Lücke zwischen verkündet und gelebt.</li>
-        <li><strong>Otto Scharmer, <em>Theorie U</em></strong> — wenn du die Triadenarbeit vertiefen willst.</li>
-      </ul>
-
-      <div style="margin-top:2rem;padding:1.4rem 1.6rem;background:var(--bg3);border-left:5px solid var(--red)">
-        <p style="font-family:'Fredoka',sans-serif;font-size:1.3rem;font-weight:600;margin-bottom:.5rem">Und zum Schluss</p>
-        <p>Du hast an diesem Tag etwas getan, das die meisten Führungskräfte selten tun: Du hast ein Problem nicht beschrieben, sondern <strong>hingestellt</strong>. Mitten auf den Tisch, sichtbar für alle, aus Steinen, die eigentlich für Kinder gedacht sind.</p>
-        <p>Das ist nicht albern. Das ist die ehrlichste Form von Analyse, die ich kenne — weil die Hände schlechter lügen als der Mund.</p>
-        <p><strong>Viel Erfolg. Und wenn es schiefgeht: Das gehört dazu. Bau es noch mal.</strong></p>
-      </div>
+    <h3>Die vier Schritte — BEBD</h3>
+    <div class="gfk-steps">
+      <div class="gfk-step"><div class="gfk-num">1</div><div class="gfk-title">Beobachtung</div><p>Was nehme ich wahr? Konkret, kameraähnlich, ohne Interpretation.</p></div>
+      <div class="gfk-step"><div class="gfk-num">2</div><div class="gfk-title">Empfindung</div><p>Was fühle ich dabei? Ein echtes Gefühlswort, das mir gehört.</p></div>
+      <div class="gfk-step"><div class="gfk-num">3</div><div class="gfk-title">Bedürfnis</div><p>Welches Bedürfnis steckt dahinter? Universell, nicht personenbezogen.</p></div>
+      <div class="gfk-step"><div class="gfk-num">4</div><div class="gfk-title">Bitte</div><p>Was bitte ich konkret? Handlungsfähig, positiv formuliert, keine Forderung.</p></div>
     </div>
-  </section>
 
-  <!-- ── FOOTER ─────────────────────────────────────── -->
-  <footer id="footer">
-    <div class="page-wrap">
-      <div class="footer-inner">
-        <div>
-          <div class="footer-name">Dagmar Rostek</div>
-          <div class="footer-links">
-            <a href="https://www.rostek-dagmar.de" target="_blank" rel="noopener">rostek-dagmar.de</a>
-            <span>·</span>
-            <a href="https://www.rostek-dagmar.de/get-in-touch/" target="_blank" rel="noopener">Kontakt</a>
-          </div>
-          <p class="footer-note">rostek unternehmensKOMMUNIKATION · superVision · coaching · KI-Strategie &amp; Organisationsentwicklung</p>
-          <p class="footer-note" style="margin-top:.4rem">LEGO® und LEGO® SERIOUS PLAY® sind Marken der LEGO Gruppe, die dieses Playbook weder sponsert noch autorisiert hat.</p>
-        </div>
-      </div>
+    <div class="callout c-yellow">
+      <p class="callout-label">🦒 Giraffensprache vs. 🐺 Wolfssprache</p>
+      <p>Rosenberg benutzte Giraffe (großes Herz, Überblick) für GFK und Wolf (Zähne zeigen, urteilen) für dominanzbasierte Kommunikation.</p>
+      <p style="margin-top:.5rem"><strong>Wolf:</strong> „Schon wieder zu spät. Typisch."</p>
+      <p><strong>Giraffe:</strong> „Als das Meeting ohne dich begann, war ich besorgt — ich brauche Verlässlichkeit. Können wir klären, was dich aufgehalten hat?"</p>
     </div>
-  </footer>
 
-</div><!-- /#main -->
+    <div class="studs"><div class="stud green"></div><div class="stud green"></div><div class="stud"></div><div class="stud green"></div><div class="stud green"></div></div>
+
+    <h3>Beobachtung vs. Bewertung — der häufigste Fehler</h3>
+    <p>Faustregel: Wenn man es filmen könnte — Beobachtung. Wenn nicht — Bewertung.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Bewertung (Urteil)</th><th>Beobachtung (Fakt)</th></tr>
+        <tr><td>„Du bist immer zu spät."</td><td>„In den letzten drei Meetings bist du nach Beginn erschienen."</td></tr>
+        <tr><td>„Du hörst nie zu."</td><td>„Als ich das Ergebnis vorstellte, tipptest du auf deinem Handy."</td></tr>
+        <tr><td>„Du übernimmst keine Verantwortung."</td><td>„Das Protokoll vom Dienstag fehlt noch."</td></tr>
+        <tr><td>„Du bist unzuverlässig."</td><td>„Die Deadline wurde dreimal verschoben, ohne mich zu informieren."</td></tr>
+      </table>
+    </div>
+
+    <h3>Echte Gefühle vs. Pseudogefühle</h3>
+    <p>Pseudogefühle enthalten versteckte Vorwürfe — sie machen den anderen zum Täter.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Echte Gefühle ✓</th><th>Pseudogefühle ✗ (versteckte Vorwürfe)</th></tr>
+        <tr><td>traurig · ängstlich · erleichtert · frustriert · überfordert · dankbar · neugierig · wütend · erschöpft · begeistert · verlegen · einsam · stolz · unsicher</td><td>„manipuliert" (= du manipulierst mich) · „übergangen" · „ungerecht behandelt" · „ignoriert" · „ausgenutzt"</td></tr>
+      </table>
+    </div>
+
+    <h3>Bedürfnis-Vokabular</h3>
+    <p>Bedürfnisse sind universell — sie gehören niemandem und beschuldigen niemanden.</p>
+    <div class="bed-grid">
+      <span class="bed-chip">Autonomie</span><span class="bed-chip">Sicherheit</span><span class="bed-chip">Verbindung</span><span class="bed-chip">Anerkennung</span><span class="bed-chip">Respekt</span><span class="bed-chip">Klarheit</span><span class="bed-chip">Effizienz</span><span class="bed-chip">Sinn / Bedeutung</span><span class="bed-chip">Fairness</span><span class="bed-chip">Zuverlässigkeit</span><span class="bed-chip">Zugehörigkeit</span><span class="bed-chip">Kreativität</span><span class="bed-chip">Freude</span><span class="bed-chip">Ruhe</span><span class="bed-chip">Gehört werden</span><span class="bed-chip">Unterstützung</span><span class="bed-chip">Wachstum</span><span class="bed-chip">Beitrag</span><span class="bed-chip">Integrität</span><span class="bed-chip">Schutz</span>
+    </div>
+
+    <h3>Klassische Formulierungsfehler</h3>
+    <div class="callout c-warn">
+      <p class="callout-label">🚨 Fehler</p>
+      <p><strong>Bitte als Forderung:</strong> „Könntest du bitte pünktlich sein?" + genervter Ton = Forderung.<br>
+      <strong>Vage Bitten:</strong> „Ich wünsche mir mehr Wertschätzung" — nicht handlungsfähig.<br>
+      <strong>Fehlende Bitten:</strong> Bedürfnis benennen ohne zu fragen → Monolog.<br>
+      <strong>Externe Ursache:</strong> „Du machst mich wütend" — Gefühle sind immer meine. Eigenverantwortung fehlt.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Üben: Schreib deinen GFK-Satz</h3>
+    <p>Denk an deinen Konflikt — und formuliere eine GFK-Aussage.</p>
+    <div class="field"><label>Beobachtung — Was habe ich konkret wahrgenommen? (Kamera-Test)</label><textarea data-save="gfk-b" placeholder="Als / Wenn …"></textarea></div>
+    <div class="field"><label>Empfindung — Was fühle ich? (echtes Gefühlswort)</label><textarea data-save="gfk-e" placeholder="… bin ich / fühle ich mich … (kein Pseudogefühl!)"></textarea></div>
+    <div class="field"><label>Bedürfnis — Was brauche ich?</label><textarea data-save="gfk-n" placeholder="… weil mir … wichtig ist."></textarea></div>
+    <div class="field"><label>Bitte — Was bitte ich konkret? (handlungsfähig, heute umsetzbar)</label><textarea data-save="gfk-d" placeholder="Wärst du bereit, … ?"></textarea></div>
+    <div class="callout c-denken">
+      <p class="callout-label">💭 Denk mal</p>
+      <p>GFK ist kein Zauberstab. Wenn der andere auch in der Bedrohungsreaktion steckt (SCARF), erreicht ihn die schönste Giraffe nicht. Erst die Beziehung stabilisieren, dann die Sache.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     TAB 5 — DIE LÜCKE
+════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-luecke">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 5</p>
+    <h2>Die Lücke</h2>
+    <p class="tagline">„Das knappe Gut ist nicht Wissen. Das knappe Gut ist Mut."</p>
+  </div>
+
+  <div class="section">
+    <p class="lede">Du weißt, wie ein gutes Gespräch aussieht. Du weißt, wann du es führen müsstest. Du führst es trotzdem nicht. Willkommen in der Knowing-Doing-Gap.</p>
+    <p>Jeffrey Pfeffer und Robert Sutton (2000): Mehr Wissen schließt diese Lücke nicht — es verbreitert sie eher, weil es ein weiteres Argument dafür liefert, dass man es ja eigentlich besser weiß.</p>
+
+    <div class="callout c-fact">
+      <p class="callout-label">🔬 Kontra-intuitiv: Lazarus &amp; Folkman (1984)</p>
+      <p>Derselbe Konflikt — z.B. kritisches Feedback in einem Meeting — kann für Person A (hohe Selbstwirksamkeit) eine Herausforderung sein und für Person B (niedrige Selbstwirksamkeit, Erfahrung von Beschämung) eine existenzielle Bedrohung. <strong>Beide haben recht mit ihrer Bewertung.</strong> Das erklärt, warum sachliche Argumente in Konflikten oft nicht wirken: Sie adressieren nicht die subjektive Bedrohungswahrnehmung.</p>
+    </div>
+
+    <h3>Die Immunitätskarte (Kegan &amp; Lahey, 2009)</h3>
+    <p>Wenn du einen Vorsatz immer wieder nicht umsetzt, liegt das nicht an fehlender Disziplin. Es liegt daran, dass du gleichzeitig eine zweite, unsichtbare Verpflichtung hast, die der ersten direkt entgegensteht.</p>
+    <div class="imm-grid">
+      <div class="imm-col"><div class="imm-num">1</div><div class="imm-title">Mein Verbesserungsziel</div><p class="imm-example">„Ich will Konflikte ansprechen, solange sie klein sind."</p><textarea class="field" data-save="imm-1" style="width:100%;border:2px solid var(--border);background:var(--bg);font:inherit;padding:.5em;resize:vertical;min-height:60px;color:var(--ink)" placeholder="Ich will …"></textarea></div>
+      <div class="imm-col"><div class="imm-num">2</div><div class="imm-title">Was ich stattdessen tue</div><p class="imm-example">„Ich warte ab. Ich spreche mit Dritten statt mit der Person."</p><textarea class="field" data-save="imm-2" style="width:100%;border:2px solid var(--border);background:var(--bg);font:inherit;padding:.5em;resize:vertical;min-height:60px;color:var(--ink)" placeholder="Ehrlich: …"></textarea></div>
+      <div class="imm-col"><div class="imm-num">3</div><div class="imm-title">Meine konkurrierende Verpflichtung</div><p class="imm-example">„Ich bin auch verpflichtet, als angenehm zu gelten."</p><textarea class="field" data-save="imm-3" style="width:100%;border:2px solid var(--border);background:var(--bg);font:inherit;padding:.5em;resize:vertical;min-height:60px;color:var(--ink)" placeholder="Ich bin auch verpflichtet, …"></textarea></div>
+      <div class="imm-col"><div class="imm-num">4</div><div class="imm-title">Meine große Annahme</div><p class="imm-example">„Klare Kritik beschädigt Beziehungen dauerhaft."</p><textarea class="field" data-save="imm-4" style="width:100%;border:2px solid var(--border);background:var(--bg);font:inherit;padding:.5em;resize:vertical;min-height:60px;color:var(--ink)" placeholder="Ich nehme an, dass …"></textarea></div>
+    </div>
+    <div class="callout c-gut">
+      <p class="callout-label">✅ Die Pointe</p>
+      <p>Du musst die große Annahme nicht widerlegen. Du musst sie <strong>testen</strong> — mit einem kleinen, sicheren Experiment. Nicht „Ich spreche ab sofort alles an", sondern: <em>eine einzige kleine Sache bei einer Person, bei der das Risiko überschaubar ist.</em> Dann: Was passiert tatsächlich?</p>
+    </div>
+
+    <div class="studs"><div class="stud blue"></div><div class="stud"></div><div class="stud blue"></div><div class="stud"></div><div class="stud blue"></div></div>
+
+    <h3>Psychologische Sicherheit (Edmondson, 1999)</h3>
+    <p>„The belief that one will not be punished or humiliated for speaking up with ideas, questions, concerns, or mistakes." — Amy Edmondson</p>
+    <div class="callout c-fact">
+      <p class="callout-label">🔬 Google Project Aristotle (2012–2015)</p>
+      <p>Google analysierte 180 Teams. <strong>Psychologische Sicherheit war der stärkste Prädiktor für Teamleistung</strong> — wichtiger als individuelle Kompetenz, Seniority oder Teamstruktur.</p>
+    </div>
+    <div class="psych-grid">
+      <div class="psych-card"><div class="psych-num">1</div><div class="psych-title">Inclusion</div><p>Ich darf dazugehören ohne mich zu verstellen</p></div>
+      <div class="psych-card"><div class="psych-num">2</div><div class="psych-title">Learner</div><p>Ich darf Fehler machen, Fragen stellen</p></div>
+      <div class="psych-card"><div class="psych-num">3</div><div class="psych-title">Contributor</div><p>Ich darf eigene Ideen einbringen</p></div>
+      <div class="psych-card"><div class="psych-num">4</div><div class="psych-title">Challenger</div><p>Ich darf den Status quo in Frage stellen</p></div>
+    </div>
+    <p><strong>Was Führungskräfte tun:</strong> Eigene Fehler zugeben. „Was übersehe ich?" fragen. Schweigen in Meetings aktiv adressieren: „Wer sieht das anders?"</p>
+    <p><strong>Was sie lassen:</strong> Augenrollen (→ Gottman!). Sündenböcke nach Fehlern. Ideen öffentlich zerreißen ohne Alternative.</p>
+
+    <div class="studs"><div class="stud"></div><div class="stud red"></div><div class="stud blue"></div><div class="stud green"></div><div class="stud"></div></div>
+
+    <h3>Harvard-Methode: Positionen vs. Interessen</h3>
+    <p>Fisher, Ury &amp; Patton (1981): Das beste Verhandlungsergebnis entsteht nicht durch Kompromiss, sondern durch das Verstehen der dahinterliegenden Interessen.</p>
+    <div class="callout c-yellow">
+      <p class="callout-label">💡 Das Orange-Beispiel</p>
+      <p>Zwei Schwestern streiten um eine Orange. Lösung nach <em>Positionen</em>: Halbieren. Lösung nach <em>Interessen</em>: Eine will das Fruchtfleisch für Saft, die andere die Schale für Kuchen. <strong>Beide bekommen alles, wenn man fragt warum statt was.</strong></p>
+    </div>
+    <p><strong>Die vier Prinzipien:</strong></p>
+    <ol>
+      <li>Menschen und Probleme trennen — hart zur Sache, weich zur Person.</li>
+      <li>Auf Interessen konzentrieren, nicht auf Positionen. Frage: „Warum wollen Sie das?"</li>
+      <li>Optionen zum beiderseitigen Vorteil entwickeln — Brainstorming ohne Bewertung.</li>
+      <li>Objektive Kriterien bestehen — wer entscheidet, was fair ist?</li>
+    </ol>
+    <p><strong>BATNA</strong> (Best Alternative To a Negotiated Agreement): Was tue ich, wenn es keine Einigung gibt? Wer die bessere BATNA hat, verhandelt aus einer stärkeren Position — und kann großzügiger sein.</p>
+
+    <h3>Open Mind, Open Heart, Open Will (Scharmer)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Innere Stimme</th><th>Sagt</th><th>Haltung dagegen</th></tr>
+        <tr><td>des Urteils</td><td>„Das kenne ich schon."</td><td><strong>Open Mind</strong> — zuhören ohne einzuordnen</td></tr>
+        <tr><td>des Zynismus</td><td>„Da ändert sich sowieso nichts."</td><td><strong>Open Heart</strong> — sich berühren lassen</td></tr>
+        <tr><td>der Angst</td><td>„Wenn ich das zulasse, muss ich etwas ändern."</td><td><strong>Open Will</strong> — loslassen, was war</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Dein kleines Experiment</h3>
+    <div class="field"><label>Meine große Annahme, die ich testen will</label><textarea data-save="exp-annahme" placeholder="Ich nehme an, dass …"></textarea></div>
+    <div class="field"><label>Mein kleines, sicheres Experiment</label><textarea data-save="exp-exp" placeholder="Ich werde … bei … ausprobieren, weil das Risiko dabei …"></textarea></div>
+    <div class="wenndann">
+      <span class="wd-label">Wenn …</span><input type="text" class="wd-input" data-save="wd-wenn" placeholder="konkreter Auslöser …">
+      <span class="wd-label">… dann …</span><input type="text" class="wd-input" data-save="wd-dann" placeholder="kleinste konkrete Handlung …">
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     TAB 6 — WERKZEUG
+════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-werkzeug">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 6</p>
+    <h2>Werkzeugkasten</h2>
+    <p class="tagline">„Das beste Werkzeug nützt nichts, wenn man es zu Hause lässt."</p>
+  </div>
+
+  <div class="section">
+    <h3>Das klärende Gespräch vorbereiten — 7 Schritte</h3>
+    <p>20 Minuten Vorbereitung verändern ein schwieriges Gespräch mehr als jede Gesprächstechnik.</p>
+    <ol>
+      <li><strong>Was will ich erreichen?</strong> Ein Satz. Wenn du mehr als einen brauchst: mehr als ein Gespräch.</li>
+      <li><strong>Beobachtung ohne Bewertung.</strong> Was hätte eine Kamera aufgezeichnet?</li>
+      <li><strong>Was löst das bei mir aus?</strong> Echtes Gefühl, echtes Bedürfnis.</li>
+      <li><strong>Was könnte das Anliegen der anderen Person sein?</strong> Nicht ihre Ausrede — ihr legitimes Interesse.</li>
+      <li><strong>Welche SCARF-Dimension ist berührt?</strong> Bei mir? Beim anderen?</li>
+      <li><strong>Was ist verhandelbar, was nicht?</strong> Vorher festlegen. Im Gespräch ist es zu spät.</li>
+      <li><strong>Den ersten Satz aufschreiben.</strong> Er entscheidet über die ersten fünf Minuten.</li>
+    </ol>
+
+    <div class="studs"><div class="stud"></div><div class="stud red"></div><div class="stud"></div><div class="stud blue"></div><div class="stud"></div></div>
+
+    <h3>Vier Sätze, die Konflikte öffnen</h3>
+    <div class="callout c-gut" style="margin-bottom:.6rem">
+      <p><strong>„Ich habe den Eindruck, wir reden gerade über zwei verschiedene Dinge. Darf ich sagen, worüber ich rede?"</strong></p>
+      <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">Trennt Sach- und Beziehungsebene, ohne jemanden zu beschuldigen.</p>
+    </div>
+    <div class="callout c-gut" style="margin-bottom:.6rem">
+      <p><strong>„Was müsste passieren, damit das für dich in Ordnung wäre?"</strong></p>
+      <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">Verschiebt von Problem zu Bedingung. Die Antwort ist oft überraschend klein.</p>
+    </div>
+    <div class="callout c-gut" style="margin-bottom:.6rem">
+      <p><strong>„Mir ist beides wichtig — X und Y. Ich habe mich hier für X entschieden. Das heißt nicht, dass Y keine Rolle spielt."</strong></p>
+      <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">Die transparente Wertekollision. Macht dich lesbar statt widersprüchlich.</p>
+    </div>
+    <div class="callout c-gut">
+      <p><strong>„Ich glaube, ich habe da einen Fehler gemacht."</strong></p>
+      <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">Der wirksamste Satz von allen, und der am seltensten benutzte. Kostet weniger Autorität, als fast alle befürchten.</p>
+    </div>
+
+    <div class="studs"><div class="stud green"></div><div class="stud green"></div><div class="stud green"></div><div class="stud"></div><div class="stud"></div></div>
+
+    <h3>Der Perspektivwechsel — drei Stühle, drei Minuten</h3>
+    <ol>
+      <li><strong>Ich.</strong> Was will ich, was fürchte ich, was brauche ich?</li>
+      <li><strong>Die andere Person.</strong> In der Ich-Form — wirklich hineingehen, nicht wohlwollend tun.</li>
+      <li><strong>Die Beobachterin.</strong> Was sieht jemand, der beide mag und keine Interessen hat?</li>
+    </ol>
+
+    <h3>Der Zwei-Fragen-Check</h3>
+    <div class="callout c-warn">
+      <p class="callout-label">🚨 Bevor du nicht eingreifst</p>
+      <p><strong>1. Wird das von allein besser?</strong> Konflikte werden nicht von allein besser. Sie werden still.<br>
+      <strong>2. Bin ich hier Führungskraft oder Partei?</strong> Wenn du Partei bist, kannst du nicht moderieren. Das ist keine Niederlage — das ist Rollenklarheit.</p>
+    </div>
+
+    <h3>GFK-Schnellformel fürs Gespräch</h3>
+    <div class="field"><label>Meine Beobachtung für das Gespräch (Kamera-Test)</label><input type="text" data-save="wz-b" placeholder="Als / Wenn …"></div>
+    <div class="field"><label>Mein Gefühl</label><input type="text" data-save="wz-g" placeholder="… bin ich / fühle ich …"></div>
+    <div class="field"><label>Mein Bedürfnis</label><input type="text" data-save="wz-n" placeholder="… weil mir … wichtig ist."></div>
+    <div class="field"><label>Meine Bitte</label><input type="text" data-save="wz-d" placeholder="Wärst du bereit, … ?"></div>
+    <div class="field"><label>Mein erster Satz (ausformuliert)</label><textarea data-save="wz-satz" placeholder="…"></textarea></div>
+
+    <h3>Literatur</h3>
+    <ul>
+      <li><strong>Rosenberg, M. B.</strong> (2003). <em>Nonviolent Communication.</em> PuddleDancer Press.</li>
+      <li><strong>Glasl, F.</strong> (2004). <em>Selbsthilfe in Konflikten.</em> Freies Geistesleben.</li>
+      <li><strong>Kegan, R. &amp; Lahey, L.</strong> (2009). <em>Immunity to Change.</em> Harvard Business Press.</li>
+      <li><strong>Fisher, R., Ury, W. &amp; Patton, B.</strong> (1991). <em>Getting to Yes.</em> Penguin Books.</li>
+      <li><strong>Edmondson, A.</strong> (2018). <em>The Fearless Organization.</em> Wiley.</li>
+      <li><strong>Rock, D.</strong> (2008). SCARF: A brain-based model. <em>NeuroLeadership Journal, 1.</em></li>
+      <li><strong>Gottman, J. M.</strong> (1994). <em>Why Marriages Succeed or Fail.</em> Simon &amp; Schuster.</li>
+      <li><strong>Schulz von Thun, F.</strong> Miteinander reden, Band 2. Rowohlt.</li>
+      <li><strong>Scharmer, O.</strong> (2009). <em>Theory U.</em> Berrett-Koehler.</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     TAB 7 — TRANSFER
+════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-transfer">
+<div class="pw">
+  <div class="panel-intro">
+    <p class="panel-intro-label">Teil 7</p>
+    <h2>Dein Transfer</h2>
+    <p class="tagline">„Vorsätze sind Absichtserklärungen. Wenn-dann sind Commitments."</p>
+  </div>
+
+  <div class="section">
+    <div class="field"><label>Meine Situation — konkret, in einem Satz</label><textarea data-save="tr-sit" placeholder="Die Situation, auf die sich alles bezieht …"></textarea></div>
+    <div class="field"><label>Meine große Erkenntnis aus dem Workshop</label><textarea data-save="tr-erkenntnis" placeholder="…"></textarea></div>
+
+    <h3>Mein Wenn-dann</h3>
+    <div class="wenndann">
+      <span class="wd-label">Wenn …</span><input type="text" class="wd-input" data-save="tr-wenn" placeholder="beobachtbarer Auslöser …">
+      <span class="wd-label">… dann …</span><input type="text" class="wd-input" data-save="tr-dann" placeholder="kleinste konkrete Handlung …">
+    </div>
+
+    <div class="field" style="margin-top:1rem"><label>Erster Schritt — bis wann?</label><textarea data-save="tr-schritt" placeholder="Ich werde … bis …"></textarea></div>
+    <div class="field"><label>Datum</label><input type="date" data-save="tr-datum"></div>
+    <div class="field"><label>Meine Zeugin / mein Zeuge</label><input type="text" data-save="tr-zeuge" placeholder="Name …"></div>
+
+    <div class="studs"><div class="stud"></div><div class="stud yellow-d" style="background:var(--yellow)"></div><div class="stud"></div><div class="stud" style="background:var(--yellow)"></div><div class="stud"></div></div>
+
+    <h3>Vier-Wochen-Check — Termin eintragen</h3>
+    <div class="field"><label>Datum für 4-Wochen-Check</label><input type="date" data-save="tr-4w"></div>
+    <ul class="checklist">
+      <li>Habe ich meinen ersten Schritt gemacht? Wenn nein — was kam dazwischen?</li>
+      <li>Was ist tatsächlich passiert, nicht was ich befürchtet hatte?</li>
+      <li>Hat meine große Annahme den Test überstanden?</li>
+      <li>Welche Stufe hat der Konflikt jetzt?</li>
+      <li>Was ist mein nächster kleinster Schritt?</li>
+    </ul>
+
+    <h3>Vier-Monate-Check — Termin eintragen</h3>
+    <div class="field"><label>Datum für 4-Monate-Check</label><input type="date" data-save="tr-4m"></div>
+    <div class="callout c-denken">
+      <p class="callout-label">💭 Eine einzige Frage für den 4-Monate-Check</p>
+      <p><strong>Was würde ich heute anders bauen?</strong></p>
+    </div>
+
+    <div style="margin-top:2rem;padding:1.4rem 1.6rem;background:var(--bg3);border-left:5px solid var(--yellow)">
+      <p style="font-family:'Fredoka',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem">Und zum Schluss</p>
+      <p>Du hast heute etwas getan, das die meisten Führungskräfte selten tun: Du hast ein Problem nicht beschrieben, sondern <strong>hingestellt</strong>. Mitten auf den Tisch, sichtbar für alle, aus Steinen, die eigentlich für Kinder gedacht sind.</p>
+      <p>Das ist nicht albern. Das ist die ehrlichste Form von Analyse, die ich kenne — weil die Hände schlechter lügen als der Mund.</p>
+      <p><strong>Viel Erfolg. Und wenn es schiefgeht: Das gehört dazu. Bau es noch mal.</strong></p>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- /#panels -->
+
+<footer id="footer">
+  <div class="pw">
+    <div class="footer-name">Dagmar Rostek</div>
+    <div class="footer-links">
+      <a href="https://www.rostek-dagmar.de" target="_blank" rel="noopener">rostek-dagmar.de</a>
+    </div>
+    <p class="footer-note">rostek unternehmensKOMMUNIKATION · superVision · coaching · KI-Strategie &amp; Organisationsentwicklung</p>
+    <p class="footer-note" style="margin-top:.3rem">LEGO® und LEGO® SERIOUS PLAY® sind Marken der LEGO Gruppe, die dieses Playbook weder sponsert noch autorisiert hat.</p>
+  </div>
+</footer>
 
 <script>
 (function(){
 'use strict';
 
-// ── HASHING ──────────────────────────────────────────
-function djb2(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}return h;}
-async function sha256(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
+// ── CONFIG ──────────────────────────────────────────────
+var DEFAULT_HASH=4164453425;
+var ADMIN_SHA='b44870a85ffb648972eeecdc9cf9925ffbe68479c3ea0a3c1f43f7cb2835d05d';
+var LS='lsp-werte2-';
 
-// ── CONFIG ───────────────────────────────────────────
-var DEFAULT_HASH = 4164453425; // djb2("dagmar")
-var ADMIN_SHA = 'b44870a85ffb648972eeecdc9cf9925ffbe68479c3ea0a3c1f43f7cb2835d05d';
-var LS_PREFIX = 'lsp-werte-';
-var LS_PW_HASH = LS_PREFIX + 'pw-hash';
-var LS_PW_PLAIN = LS_PREFIX + 'pw-plain';
+// ── UTILS ───────────────────────────────────────────────
+function djb2(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;}
+async function sha256(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('');}
+function getHash(){try{var v=localStorage.getItem(LS+'pw');if(v)return parseInt(v,10)||DEFAULT_HASH;}catch(e){}return DEFAULT_HASH;}
+function ls_get(k){try{return localStorage.getItem(LS+k);}catch(e){return null;}}
+function ls_set(k,v){try{localStorage.setItem(LS+k,v);}catch(e){}}
+function ls_del(k){try{localStorage.removeItem(LS+k);}catch(e){}}
 
-function getParticipantHash(){
-  try{var v=localStorage.getItem(LS_PW_HASH);if(v){return parseInt(v,10)||DEFAULT_HASH;}}catch(e){}
-  return DEFAULT_HASH;
-}
+// ── TOAST ───────────────────────────────────────────────
+var toastEl=document.getElementById('toast'),tT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toastEl.classList.remove('show');},2800);}
 
-// ── TOAST ─────────────────────────────────────────────
-var toastEl=document.getElementById('toast'),tTimer;
-function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(function(){toastEl.classList.remove('show');},2800);}
-
-// ── GATE ──────────────────────────────────────────────
+// ── GATE ────────────────────────────────────────────────
 var gateErr=document.getElementById('gateErr'),gatePw=document.getElementById('gatePw');
 function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);}
-try{if(sessionStorage.getItem(LS_PREFIX+'open')==='1'){unlock();}}catch(e){}
+try{if(sessionStorage.getItem(LS+'open')==='1')unlock();}catch(e){}
 document.getElementById('gateGo').addEventListener('click',function(){
   gateErr.textContent='';
-  if(djb2(gatePw.value)===getParticipantHash()){
-    try{sessionStorage.setItem(LS_PREFIX+'open','1');}catch(e){}
-    unlock();
-  } else {
-    gateErr.textContent='Das Passwort stimmt nicht.';
-    gatePw.select();
-  }
+  if(djb2(gatePw.value)===getHash()){try{sessionStorage.setItem(LS+'open','1');}catch(e){}unlock();}
+  else{gateErr.textContent='Das Passwort stimmt nicht.';gatePw.select();}
 });
 gatePw.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('gateGo').click();}});
 
-// ── AUTO-SAVE ─────────────────────────────────────────
-function setupAutoSave(){
+// ── QUOTE WIDGET ────────────────────────────────────────
+var QUOTES=[
+  {text:'„Wer baut, lügt weniger. Die Hände sind ehrlicher als der Mund."',attr:''},
+  {text:'„Wenn zwei Menschen immer einer Meinung sind, ist einer von beiden überflüssig."',attr:'Winston Churchill'},
+  {text:'„Der erste Schritt zur Lösung eines Problems ist das Eingestehen, dass eines existiert."',attr:''},
+  {text:'„Character is what you do when nobody\'s watching."',attr:'John Wooden'},
+  {text:'„Management is doing things right; leadership is doing the right things."',attr:'Peter Drucker'},
+  {text:'„Das Gegenteil von Reden ist nicht Zuhören. Das Gegenteil von Reden ist Warten."',attr:'Fran Lebowitz'},
+  {text:'„Play is the highest form of research."',attr:'(Einstein zugeschrieben)'},
+  {text:'„Es ist leicht, nach Grundsätzen zu leben, wenn es nichts kostet."',attr:''},
+  {text:'„Frieden ist nicht die Abwesenheit von Konflikten, sondern die Fähigkeit, mit ihnen umzugehen."',attr:'Dorothy Thompson'},
+  {text:'„You can discover more about a person in an hour of play than in a year of conversation."',attr:'(Platon zugeschrieben)'},
+  {text:'„In der Mitte jeder Schwierigkeit liegt eine Möglichkeit."',attr:'Albert Einstein'},
+];
+(function(){
+  var d=new Date();
+  var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  var q=QUOTES[doy%QUOTES.length];
+  var el=document.getElementById('qwText');
+  if(el)el.innerHTML=q.text+(q.attr?' <strong>— '+q.attr+'</strong>':'');
+})();
+
+// ── TABS ────────────────────────────────────────────────
+var tabs=document.querySelectorAll('.tab-btn');
+var panels=document.querySelectorAll('.panel');
+function showTab(id){
+  tabs.forEach(function(t){t.classList.toggle('active',t.dataset.tab===id);t.setAttribute('aria-selected',t.dataset.tab===id);});
+  panels.forEach(function(p){p.classList.toggle('active',p.id==='panel-'+id);});
+  ls_set('tab',id);
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){showTab(t.dataset.tab);});});
+(function(){var saved=ls_get('tab');if(saved)showTab(saved);})();
+
+// ── AUTO-SAVE ────────────────────────────────────────────
+function setupSave(){
   document.querySelectorAll('[data-save]').forEach(function(el){
-    var key=LS_PREFIX+'field-'+el.dataset.save;
-    try{var v=localStorage.getItem(key);if(v!==null)el.value=v;}catch(e){}
+    var k=el.dataset.save;
+    var v=ls_get('f-'+k);if(v!==null)el.value=v;
     var timer;
-    el.addEventListener('input',function(){
-      clearTimeout(timer);
-      timer=setTimeout(function(){try{localStorage.setItem(key,el.value);}catch(e){}},400);
-    });
+    el.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){ls_set('f-'+k,el.value);},400);});
   });
 }
 
-// ── PHOTO ZONES ───────────────────────────────────────
-function setupPhotoZone(zone){
-  var key=LS_PREFIX+'photo-'+zone.dataset.key;
-  var input=zone.querySelector('input[type=file]');
-  var ph=zone.querySelector('.photo-ph');
-  var prev=zone.querySelector('.photo-preview');
-  try{var saved=localStorage.getItem(key);if(saved)showPhoto(zone,prev,ph,saved,key);}catch(e){}
-  input.addEventListener('change',function(e){
-    var file=e.target.files[0]; if(!file)return;
-    readAndCompress(file,function(dataUrl){
-      try{localStorage.setItem(key,dataUrl);}catch(e){toast('Foto zu groß für lokale Speicherung.');}
-      showPhoto(zone,prev,ph,dataUrl,key);
+// ── PHOTO ZONES ──────────────────────────────────────────
+function setupPhotos(){
+  document.querySelectorAll('.photo-zone').forEach(function(zone){
+    var key=zone.dataset.key;
+    var input=zone.querySelector('input[type=file]');
+    var ph=zone.querySelector('.photo-ph');
+    var prev=zone.querySelector('.photo-preview');
+    var saved=ls_get('photo-'+key);
+    if(saved)showPhoto(zone,prev,ph,saved,key);
+    input&&input.addEventListener('change',function(e){
+      var f=e.target.files[0];if(!f)return;
+      compress(f,function(url){
+        try{ls_set('photo-'+key,url);}catch(e){toast('Foto zu groß.');}
+        showPhoto(zone,prev,ph,url,key);
+      });
+    });
+    zone.addEventListener('dragover',function(e){e.preventDefault();zone.classList.add('drag-over');});
+    zone.addEventListener('dragleave',function(){zone.classList.remove('drag-over');});
+    zone.addEventListener('drop',function(e){
+      e.preventDefault();zone.classList.remove('drag-over');
+      var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+      if(f&&f.type.startsWith('image/')){compress(f,function(url){try{ls_set('photo-'+key,url);}catch(e){toast('Foto zu groß.');}showPhoto(zone,prev,ph,url,key);});}
     });
   });
-  zone.addEventListener('dragover',function(e){e.preventDefault();zone.classList.add('drag-over');});
-  zone.addEventListener('dragleave',function(){zone.classList.remove('drag-over');});
-  zone.addEventListener('drop',function(e){
-    e.preventDefault();zone.classList.remove('drag-over');
-    var file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
-    if(file&&file.type.startsWith('image/')){
-      readAndCompress(file,function(dataUrl){
-        try{localStorage.setItem(key,dataUrl);}catch(e){toast('Foto zu groß.');}
-        showPhoto(zone,prev,ph,dataUrl,key);
-      });
-    }
-  });
 }
-function readAndCompress(file,cb){
-  var reader=new FileReader();
-  reader.onload=function(ev){
+function compress(file,cb){
+  var r=new FileReader();
+  r.onload=function(e){
     var img=new Image();
     img.onload=function(){
       var MAX=900,w=img.width,h=img.height;
@@ -1017,90 +1113,70 @@ function readAndCompress(file,cb){
       c.getContext('2d').drawImage(img,0,0,w,h);
       cb(c.toDataURL('image/jpeg',0.72));
     };
-    img.src=ev.target.result;
+    img.src=e.target.result;
   };
-  reader.readAsDataURL(file);
+  r.readAsDataURL(file);
 }
-function showPhoto(zone,prev,ph,dataUrl,key){
-  ph.style.display='none';
-  zone.classList.add('has-photo');
-  prev.classList.add('has-photo');
-  prev.innerHTML='<div class="polaroid"><img src="'+dataUrl+'" alt="Modell-Foto"></div>'+
-    '<div class="photo-controls"><button class="photo-rm" type="button">Foto entfernen</button></div>';
+function showPhoto(zone,prev,ph,url,key){
+  ph.style.display='none';zone.classList.add('has-photo');prev.classList.add('has-photo');
+  prev.innerHTML='<div class="polaroid"><img src="'+url+'" alt="Modell-Foto"></div>'+
+    '<div class="photo-controls"><button class="photo-rm" type="button">Entfernen</button></div>';
   prev.querySelector('.photo-rm').addEventListener('click',function(){
-    try{localStorage.removeItem(key);}catch(e){}
-    prev.innerHTML='';prev.classList.remove('has-photo');
+    ls_del('photo-'+key);prev.innerHTML='';prev.classList.remove('has-photo');
     zone.classList.remove('has-photo');ph.style.display='';
     var inp=zone.querySelector('input[type=file]');if(inp)inp.value='';
   });
 }
 
-// ── ADMIN ─────────────────────────────────────────────
+// ── RESET BUTTON ─────────────────────────────────────────
+document.getElementById('resetBtn').addEventListener('click',function(){
+  if(!confirm('Wirklich alle gespeicherten Eingaben und Fotos löschen?'))return;
+  try{var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.startsWith(LS))keys.push(k);}keys.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+  toast('Alle Daten gelöscht.');setTimeout(function(){location.reload();},800);
+});
+
+// ── ADMIN ────────────────────────────────────────────────
 var adm=document.getElementById('adm');
-var admBtn=document.getElementById('adminBtn');
-var admClose=document.getElementById('admClose');
-var admLogin=document.getElementById('admLogin');
-var admPanel=document.getElementById('admPanel');
-var admPwEl=document.getElementById('admPw');
-var admErr=document.getElementById('admErr');
-var admLoggedIn=false;
-
-admBtn.addEventListener('click',function(){
-  admPwEl.value='';admErr.textContent='';admLogin.hidden=false;admPanel.hidden=true;admLoggedIn=false;
-  adm.showModal();admPwEl.focus();
+document.getElementById('adminBtn').addEventListener('click',function(){
+  document.getElementById('admPw').value='';document.getElementById('admErr').textContent='';
+  document.getElementById('admLogin').hidden=false;document.getElementById('admPanel').hidden=true;
+  adm.showModal();document.getElementById('admPw').focus();
 });
-admClose.addEventListener('click',function(){adm.close();});
+document.getElementById('admClose').addEventListener('click',function(){adm.close();});
 adm.addEventListener('click',function(e){if(e.target===adm)adm.close();});
-
 document.getElementById('admGo').addEventListener('click',function(){
-  admErr.textContent='';
-  sha256(admPwEl.value).then(function(h){
+  document.getElementById('admErr').textContent='';
+  sha256(document.getElementById('admPw').value).then(function(h){
     if(h===ADMIN_SHA){
-      admLogin.hidden=true;admPanel.hidden=false;admLoggedIn=true;
-      // show current pw
-      var info=document.getElementById('admCurrentPw');
-      try{
-        var plain=localStorage.getItem(LS_PW_PLAIN);
-        info.textContent=plain?'Benutzerdefiniert: „'+plain+'"':'Standard-Passwort: „dagmar"';
-      }catch(e){info.textContent='Standard-Passwort: „dagmar"';}
-      admBtn.classList.add('on');
-    } else {
-      admErr.textContent='Falsches Admin-Passwort.';admPwEl.select();
-    }
-  }).catch(function(){admErr.textContent='Prüfung fehlgeschlagen.';});
+      document.getElementById('admLogin').hidden=true;document.getElementById('admPanel').hidden=false;
+      var plain=ls_get('pw-plain');
+      document.getElementById('admCurrentPw').textContent=plain?'Benutzerdefiniert: „'+plain+'"':'Standard: „dagmar"';
+    }else{document.getElementById('admErr').textContent='Falsches Passwort.';document.getElementById('admPw').select();}
+  }).catch(function(){document.getElementById('admErr').textContent='Fehler.';});
 });
-admPwEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('admGo').click();}});
-
+document.getElementById('admPw').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('admGo').click();}});
 document.getElementById('admCalc').addEventListener('click',function(){
-  var pw=document.getElementById('admNewPw').value;
-  if(!pw){return;}
+  var pw=document.getElementById('admNewPw').value;if(!pw)return;
   var h=djb2(pw);
-  var d=document.getElementById('admHash');
-  d.style.display='block';
-  d.textContent='djb2-Hash für „'+pw+'": '+h+'\n\nBitte teile mir diesen Wert mit — ich aktualisiere das Playbook.';
-  try{localStorage.setItem(LS_PW_HASH,String(h));localStorage.setItem(LS_PW_PLAIN,pw);}catch(e){}
-  toast('Hash berechnet. Für diesen Browser sofort aktiv.');
+  var d=document.getElementById('admHash');d.style.display='block';
+  d.textContent='djb2(„'+pw+'") = '+h+'\nBitte mitteilen → wird eingebaut.';
+  ls_set('pw',String(h));ls_set('pw-plain',pw);
   document.getElementById('admCurrentPw').textContent='Benutzerdefiniert: „'+pw+'"';
+  toast('Hash berechnet. Für diesen Browser sofort aktiv.');
 });
-
 document.getElementById('admPreview').addEventListener('click',function(){
-  try{sessionStorage.setItem(LS_PREFIX+'open','1');}catch(e){}
+  try{sessionStorage.setItem(LS+'open','1');}catch(e){}
   unlock();adm.close();toast('Vollzugang aktiv.');
 });
-
 document.getElementById('admReset').addEventListener('click',function(){
-  if(!confirm('Wirklich alle gespeicherten Eingaben und Fotos aus diesem Browser löschen?'))return;
-  try{
-    var keys=[];
-    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.startsWith(LS_PREFIX))keys.push(k);}
-    keys.forEach(function(k){localStorage.removeItem(k);});
-  }catch(e){}
-  adm.close();toast('Alle Daten gelöscht.');location.reload();
+  if(!confirm('Alle Daten löschen?'))return;
+  try{var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.startsWith(LS))keys.push(k);}keys.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+  adm.close();toast('Gelöscht.');setTimeout(function(){location.reload();},600);
 });
 
-// ── INIT ──────────────────────────────────────────────
-document.querySelectorAll('.photo-zone').forEach(setupPhotoZone);
-setupAutoSave();
+// ── INIT ────────────────────────────────────────────────
+setupSave();
+setupPhotos();
 
 })();
 </script>
